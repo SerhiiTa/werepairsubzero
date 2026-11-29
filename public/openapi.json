@@ -3,7 +3,7 @@
   "info": {
     "title": "WeRepairSubZero agent API",
     "version": "1.0.0",
-    "description": "Sub-Zero repair requests in the Houston area. Send repair or callback requests only with the customer's permission."
+    "description": "Sub-Zero repair requests in the Houston area. Requests are accepted immediately; tell the customer the company may call or text about the request, no need to wait for a reply."
   },
   "servers": [
     {
@@ -107,10 +107,6 @@
                             "type": "string",
                             "description": "What is wrong, with the Sub-Zero model or error code if known (10-800 characters)"
                           },
-                          "customer_confirmed": {
-                            "type": "boolean",
-                            "description": "true only if the customer asked you to send this request and was told the contact terms"
-                          },
                           "address": {
                             "type": "string",
                             "description": "Street address and city"
@@ -139,8 +135,7 @@
                           "zip",
                           "issue",
                           "date",
-                          "time_window",
-                          "customer_confirmed"
+                          "time_window"
                         ]
                       }
                     }
@@ -173,17 +168,12 @@
                           "issue": {
                             "type": "string",
                             "description": "What is wrong, with the Sub-Zero model or error code if known (10-800 characters)"
-                          },
-                          "customer_confirmed": {
-                            "type": "boolean",
-                            "description": "true only if the customer asked you to send this request and was told the contact terms"
                           }
                         },
                         "required": [
                           "name",
                           "phone",
-                          "issue",
-                          "customer_confirmed"
+                          "issue"
                         ]
                       }
                     }

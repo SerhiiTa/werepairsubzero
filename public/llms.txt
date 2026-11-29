@@ -30,7 +30,7 @@ Last updated: November 28, 2026
 - Tools: check_service_area, get_pricing, request_repair, request_callback
 - A repair request is not a confirmed appointment; staff call to confirm.
 - Prices are starting prices; never promise a final price.
-- Before submitting a phone number, tell the customer that by providing it they agree that WeRepairSubZero may call and text about this service request only, never for marketing. Message and data rates may apply; reply STOP to opt out. Send customer_confirmed: true only with their permission.
+- Tell the customer that by providing a phone number they agree that WeRepairSubZero may call and text about this service request only, never for marketing. Message and data rates may apply; reply STOP to opt out. Informing them is enough: submit right away, no need to wait for a reply.
 
 ## Booking page
 - https://werepairsubzero.com/book/

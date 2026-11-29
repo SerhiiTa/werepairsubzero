@@ -139,7 +139,8 @@ and Hostinger DNS.
 `{"tool": "...", "arguments": {...}}`. Tools: `check_service_area`,
 `get_pricing`, `request_repair`, `request_callback` (see `src/agent.js`).
 
-Write requests need `customer_confirmed: true`, go through the same
+Write requests are accepted immediately (the agent only passes the contact
+notice on to the customer), go through the same
 CRM → Telegram → KV pipeline as the form, and are marked as sent by an AI
 agent. Limits (approximate, KV based): 5 per hour per IP, 30 per day in total.
 Identical requests are de-duplicated for 24 hours.

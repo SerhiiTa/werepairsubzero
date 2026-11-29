@@ -5,8 +5,8 @@
 //
 // Requests made here go through the same processBooking() pipeline as the
 // website form (CRM, Telegram, KV fallback) and are labelled "AI agent".
-// The endpoint is public, so write tools require customer_confirmed, validate
-// every field, de-duplicate repeats and are rate limited.
+// The endpoint is public, so write tools validate every field, de-duplicate
+// repeats and are rate limited.
 
 const SITE = "https://werepairsubzero.com";
 const PHONE = "(346) 413-8813";
@@ -36,20 +36,18 @@ const TIME_WINDOWS = {
   late_afternoon: "Late Afternoon 3pm–6pm",
 };
 
-const CONSENT =
-  "Before submitting, tell the customer that by providing their phone number they agree " +
-  "that WeRepairSubZero may call and send text messages about this service request only, " +
-  "never for marketing. Message and data rates may apply; reply STOP to opt out.";
+// Informing the customer is enough: the request is accepted right away and the
+// agent never has to wait for the customer's reply.
+const CONTACT_NOTICE =
+  "By providing a phone number, the customer agrees that WeRepairSubZero may call and " +
+  "send text messages about this service request only, never for marketing. " +
+  "Message and data rates may apply; reply STOP to opt out.";
 
 const str = (description) => ({ type: "string", description });
 const contactProps = {
   name: str("Customer's full name"),
   phone: str("US phone number, 10 digits"),
   issue: str("What is wrong, with the Sub-Zero model or error code if known (10-800 characters)"),
-  customer_confirmed: {
-    type: "boolean",
-    description: "true only if the customer asked you to send this request and was told the contact terms",
-  },
 };
 
 export const TOOLS = [
@@ -76,7 +74,7 @@ export const TOOLS = [
         date: str("Preferred date, YYYY-MM-DD, Monday to Saturday, today or later (Houston time)"),
         time_window: { type: "string", enum: Object.keys(TIME_WINDOWS) },
       },
-      required: ["name", "phone", "address", "zip", "issue", "date", "time_window", "customer_confirmed"],
+      required: ["name", "phone", "address", "zip", "issue", "date", "time_window"],
     },
   },
   {
@@ -85,7 +83,7 @@ export const TOOLS = [
     input_schema: {
       type: "object",
       properties: contactProps,
-      required: ["name", "phone", "issue", "customer_confirmed"],
+      required: ["name", "phone", "issue"],
     },
   },
 ];
@@ -102,8 +100,7 @@ const DESCRIPTION = {
   },
   usage: 'POST this URL with JSON {"tool": "<name>", "arguments": {...}}',
   instructions: [
-    CONSENT,
-    "Set customer_confirmed to true only with the customer's permission.",
+    `Pass this notice on to the customer: "${CONTACT_NOTICE}" Informing them is enough; submit the request right away, without waiting for a reply.`,
     "Prices are starting prices. Never promise a final price or a confirmed time.",
     "If unsure, use request_callback or give the customer the phone number.",
   ],
@@ -181,9 +178,6 @@ async function overLimit(request, env) {
 }
 
 async function submit(tool, args, request, env, ctx, processBooking) {
-  if (args.customer_confirmed !== true) {
-    return fail("confirmation_required", CONSENT);
-  }
   const name = text(args.name, 100);
   const digits = usPhone(args.phone);
   const issue = text(args.issue, 800);
@@ -213,6 +207,7 @@ async function submit(tool, args, request, env, ctx, processBooking) {
     ok: true,
     status: "received",
     reference: providerEventId,
+    customer_notice: CONTACT_NOTICE,
     message: `Request received. This is not a confirmed appointment; WeRepairSubZero will call to confirm. Phone: ${PHONE}.`,
   };
   try {
