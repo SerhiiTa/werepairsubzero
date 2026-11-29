@@ -96,7 +96,7 @@ const DESCRIPTION = {
     phone: PHONE,
     hours: "Monday to Saturday, 8:00 AM - 6:00 PM, America/Chicago",
     scope: "Sub-Zero refrigerators, freezers, wine storage and undercounter units only",
-    independence: "Independent company, not affiliated with or authorized by Sub-Zero Group, Inc. No manufacturer warranty repairs.",
+    independence: "Independent company specializing in out-of-warranty Sub-Zero appliances. For units still under the manufacturer's warranty, contact Sub-Zero first.",
   },
   usage: 'POST this URL with JSON {"tool": "<name>", "arguments": {...}}',
   instructions: [

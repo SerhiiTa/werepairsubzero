@@ -36,7 +36,7 @@ const schema = {
   "@id": BUSINESS_ID,
   name: "WeRepairSubZero",
   description:
-    "Independent Sub-Zero refrigerator and freezer repair in the Houston area. We service Sub-Zero only. Not affiliated with or authorized by Sub-Zero Group, Inc.",
+    "Independent service for out-of-warranty Sub-Zero refrigerators and freezers in the Houston area. EPA 608 certified, insured technicians. We service Sub-Zero only.",
   url: SITE_URL,
   telephone: "+13464138813",
   email: "info@werepairsubzero.com",

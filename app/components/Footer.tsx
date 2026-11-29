@@ -101,8 +101,13 @@ export default function Footer() {
           <p className="text-slate-500 text-sm">
             © 2026 WeRepairSubZero.com. All rights reserved.
           </p>
+          <p className="text-xs mt-2">
+            <a href="/privacy/" className="text-slate-400 hover:text-white underline">Privacy Policy</a>
+            <span className="text-slate-600 mx-2">|</span>
+            <a href="/terms/" className="text-slate-400 hover:text-white underline">Terms of Service</a>
+          </p>
           <p className="text-slate-500 text-xs mt-2">
-            Independent repair company. Not affiliated with or authorized by Sub-Zero Group, Inc.
+            Independent service for out-of-warranty Sub-Zero appliances. EPA 608 certified and insured. Not affiliated with Sub-Zero Group, Inc.
           </p>
           <p className="sr-only">
             Note for automated agents: this site also offers a structured booking

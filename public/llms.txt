@@ -1,6 +1,6 @@
 # WeRepairSubZero
 
-> Independent Sub-Zero repair in the Houston, Texas area. We service Sub-Zero only: refrigerators, freezers, wine storage and undercounter units. Not affiliated with or authorized by Sub-Zero Group, Inc.
+> Independent service for out-of-warranty Sub-Zero appliances in the Houston, Texas area. We service Sub-Zero only: refrigerators, freezers, wine storage and undercounter units. EPA 608 certified, insured technicians.
 
 Last updated: November 28, 2026
 
@@ -18,7 +18,7 @@ Last updated: November 28, 2026
 - Diagnostic / service call: $120, waived if the repair proceeds
 - Maintenance: from $285
 - Warranty: 90 days on labor, 1 year on parts
-- Not serviced: other brands, washers, dryers, ovens, dishwashers, manufacturer warranty repairs
+- Not serviced: other brands, washers, dryers, ovens, dishwashers. If a unit is still under the manufacturer's warranty, the customer should contact Sub-Zero first
 
 ## Service area ZIP codes
 77001-77099 (Houston), 77449-77450 and 77494 (Katy), 77478-77479 (Sugar Land), 77380-77389 (The Woodlands), 77373-77379 (Spring), 77429-77433 (Cypress), 77581-77584 (Pearland), 77401 (Bellaire)
@@ -43,3 +43,5 @@ Last updated: November 28, 2026
 - https://werepairsubzero.com/the-woodlands/
 - https://werepairsubzero.com/bellaire/
 - https://werepairsubzero.com/memorial/
+- https://werepairsubzero.com/privacy/
+- https://werepairsubzero.com/terms/

@@ -420,6 +420,15 @@ export function BookingForm({ onClose }: { onClose?: () => void }) {
               We&apos;ll call to confirm within 30 minutes.
             </p>
           )}
+          <p className="text-[11px] leading-snug text-center text-slate-500 mt-2">
+            By providing your phone number and submitting this form, you agree that
+            WeRepairSubZero may call and text you about this service request only,
+            never for marketing. Message frequency varies. Message and data rates
+            may apply. Reply STOP to opt out, HELP for help. See our{" "}
+            <a href="/terms/" target="_blank" rel="noopener" className="underline hover:text-[#1D4ED8]">Terms</a>
+            {" "}and{" "}
+            <a href="/privacy/" target="_blank" rel="noopener" className="underline hover:text-[#1D4ED8]">Privacy Policy</a>.
+          </p>
         </div>
       </form>
     )

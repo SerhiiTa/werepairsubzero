@@ -47,7 +47,7 @@ const facts = [
   "Hours: Monday to Saturday, 8am to 6pm",
   "Diagnostic fee: $120, waived if the repair proceeds. Maintenance from $285",
   "Warranty: 90 days on labor, 1 year on parts",
-  "Not offered: manufacturer warranty repairs. We are not affiliated with or authorized by Sub-Zero Group, Inc.",
+  "Specialty: independent service for out-of-warranty Sub-Zero appliances",
   "Contact: (346) 413-8813 | info@werepairsubzero.com",
 ];
 
@@ -81,8 +81,8 @@ const faqs = [
     a: "Yes — 90 days on labor and 1 year on all parts.",
   },
   {
-    q: "Are you an authorized Sub-Zero service company?",
-    a: "No. We are an independent company, not affiliated with or authorized by Sub-Zero Group, Inc. For manufacturer warranty repairs, contact Sub-Zero directly.",
+    q: "Do you service units under warranty?",
+    a: "We are an independent company specializing in out-of-warranty Sub-Zero appliances. If yours is still under the manufacturer's warranty, contact Sub-Zero first.",
   },
   {
     q: "What's the difference between you and a general appliance repair company?",
