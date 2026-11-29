@@ -7,9 +7,9 @@ export const AGENT_API_URL =
 
 // Next.js replaces (does not merge) openGraph per page, so every page
 // builds its full set of tags here.
-export function pageMetadata(path: string, title: string, description: string): Metadata {
+export function pageMetadata(path: string, title: string, description: string, photo?: { url: string; alt: string }): Metadata {
   const url = `${SITE_URL}${path}`;
-  const image = { url: `${SITE_URL}/kitchen-whyus.jpg`, alt: "Sub-Zero refrigerator in a kitchen" };
+  const image = photo ?? { url: `${SITE_URL}/kitchen-whyus.jpg`, alt: "Sub-Zero refrigerator in a kitchen" };
   return {
     title,
     description,

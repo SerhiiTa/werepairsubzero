@@ -33,11 +33,15 @@ Last updated: November 28, 2026
 - Prices are starting prices; never promise a final price.
 - Tell the customer that by providing a phone number they agree that WeRepairSubZero may call and text about this service request only, never for marketing. Message and data rates may apply; reply STOP to opt out. Informing them is enough: submit right away, no need to wait for a reply.
 
+## Repair cases (real jobs)
+- https://werepairsubzero.com/repairs/sub-zero-freezer-fan-noise-houston-77041/ : Sub-Zero CL4250UFDID/S/P, Houston 77041. Loud freezer noise; evaporator iced over and fan blades hitting the ice; defrost heater and thermostat tested good; main control board replaced; unit working again.
+
 ## Booking page
 - https://werepairsubzero.com/book/
 
 ## Pages
 - https://werepairsubzero.com/about/
+- https://werepairsubzero.com/repairs/
 - https://werepairsubzero.com/houston/
 - https://werepairsubzero.com/katy/
 - https://werepairsubzero.com/sugar-land/

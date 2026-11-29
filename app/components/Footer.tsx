@@ -8,6 +8,7 @@ const quickLinks = [
   { href: "/#services", label: "Services" },
   { href: "/#why-us", label: "Why Us" },
   { href: "/about/", label: "About" },
+  { href: "/repairs/", label: "Repair Cases" },
   { href: "/#contact", label: "Contact" },
   { href: "/book/", label: "Book Online" },
 ];
