@@ -26,6 +26,7 @@ export interface CityData {
   breadcrumbSchema: object;
   faqs: CityFAQ[];
   nearbyLinks: NearbyLink[];
+  cases?: { title: string; href: string }[];
 }
 
 // ── static data ───────────────────────────────────────────────────────────────
@@ -214,6 +215,22 @@ export default function CityPageClient({ data }: { data: CityData }) {
             </div>
           </div>
         </section>
+
+        {/* Repair cases from this area */}
+        {data.cases && data.cases.length > 0 && (
+          <section className="py-14 px-4 sm:px-6 bg-slate-50">
+            <div className="max-w-[860px] mx-auto">
+              <h2 className="text-2xl font-black text-[#1E293B] mb-5">Recent Sub-Zero Repairs in {data.city}</h2>
+              <ul className="space-y-3">
+                {data.cases.map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href} className="font-semibold text-[#1D4ED8] underline">{item.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         {/* FAQ */}
         <section className="py-20 px-4 sm:px-6 bg-white">
