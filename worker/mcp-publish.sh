@@ -42,7 +42,9 @@ fi
 [[ -f "$file" ]] || { echo "File not found: $file" >&2; exit 1; }
 command -v mcp-publisher >/dev/null || { echo "Install it first: brew install mcp-publisher" >&2; exit 1; }
 
-if ! dig +short TXT "$domain" | tr -d '"' | grep -qF "$(public_record)"; then
+# Also ask Google's public DNS: a home router can keep the old answer for hours.
+records="$(dig +short TXT "$domain" || true; dig +short TXT "$domain" @8.8.8.8 || true)"
+if [[ "${records//\"/}" != *"$(public_record)"* ]]; then
   echo "The DNS TXT record is not visible yet. Check it, wait a few minutes and try again." >&2
   exit 1
 fi
