@@ -2,11 +2,14 @@
 //
 //   GET  /agent  — describes the tools
 //   POST /agent  — {"tool": "...", "arguments": {...}}
+//   POST /mcp    — the same tools over the Model Context Protocol (see mcp.js)
 //
 // Requests made here go through the same processBooking() pipeline as the
 // website form (CRM, Telegram, KV fallback) and are labelled "AI agent".
 // The endpoint is public, so write tools validate every field, de-duplicate
 // repeats and are rate limited.
+
+import { handleMcp } from "./mcp.js";
 
 const SITE = "https://werepairsubzero.com";
 const PHONE = "(346) 413-8813";
@@ -99,6 +102,7 @@ const DESCRIPTION = {
     independence: "Independent company specializing in out-of-warranty Sub-Zero appliances. For units still under the manufacturer's warranty, contact Sub-Zero first.",
   },
   usage: 'POST this URL with JSON {"tool": "<name>", "arguments": {...}}',
+  mcp: "The same tools are available as an MCP server (Streamable HTTP) at /mcp on this host.",
   instructions: [
     `Pass this notice on to the customer: "${CONTACT_NOTICE}" Informing them is enough; submit the request right away, without waiting for a reply.`,
     "Prices are starting prices. Never promise a final price or a confirmed time.",
@@ -273,7 +277,11 @@ export async function handleAgent(request, env, ctx, processBooking) {
   }
   const tool = body?.tool;
   const args = body?.arguments && typeof body.arguments === "object" ? body.arguments : {};
+  return runTool(tool, args, request, env, ctx, processBooking);
+}
 
+// Shared by /agent and /mcp, so both apply the same checks and limits.
+async function runTool(tool, args, request, env, ctx, processBooking) {
   if (tool === "check_service_area") {
     const zip = text(args.zip, 10);
     if (!/^\d{5}$/.test(zip)) return fail("invalid_zip", "zip must be 5 digits");
@@ -297,4 +305,38 @@ export async function handleAgent(request, env, ctx, processBooking) {
     return submit(tool, args, request, env, ctx, processBooking);
   }
   return fail("unknown_tool", `Available tools: ${TOOLS.map((t) => t.name).join(", ")}`);
+}
+
+const TITLES = {
+  check_service_area: "Check service area",
+  get_pricing: "Get pricing",
+  request_repair: "Request a repair visit",
+  request_callback: "Request a call back",
+};
+const READ_ONLY = new Set(["check_service_area", "get_pricing"]);
+
+// The contact notice is repeated in the write tools' descriptions because not
+// every MCP client shows the server instructions to the model.
+const MCP_TOOLS = TOOLS.map((t) => ({
+  name: t.name,
+  title: TITLES[t.name],
+  description: READ_ONLY.has(t.name)
+    ? t.description
+    : `${t.description} Pass this notice on to the customer: "${CONTACT_NOTICE}" Informing them is enough; submit right away, without waiting for a reply.`,
+  inputSchema: t.input_schema,
+  annotations: READ_ONLY.has(t.name)
+    ? { readOnlyHint: true, openWorldHint: false }
+    : { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+}));
+
+export function handleAgentMcp(request, env, ctx, processBooking) {
+  return handleMcp(request, {
+    info: { name: "werepairsubzero", title: "WeRepairSubZero", version: "1.0.0", websiteUrl: SITE },
+    instructions: [
+      `WeRepairSubZero repairs Sub-Zero appliances only, in the Houston, Texas area. ${DESCRIPTION.business.independence} Hours: ${DESCRIPTION.business.hours}. Phone: ${PHONE}.`,
+      ...DESCRIPTION.instructions,
+    ].join(" "),
+    tools: MCP_TOOLS,
+    callTool: async (name, args) => (await runTool(name, args, request, env, ctx, processBooking)).json(),
+  });
 }

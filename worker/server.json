@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.werepairsubzero/booking",
+  "title": "WeRepairSubZero",
+  "description": "Sub-Zero appliance repair in the Houston, TX area: ZIP check, pricing and repair requests.",
+  "version": "1.0.0",
+  "websiteUrl": "https://werepairsubzero.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://werepairsubzero-booking.werepairsubzero.workers.dev/mcp"
+    }
+  ]
+}

@@ -14,7 +14,7 @@
 // encrypted secret store (env.*) — never in git, never in the browser bundle,
 // never logged. KV binding: env.BOOKINGS_KV (see wrangler.toml).
 
-import { handleAgent } from "./agent.js";
+import { handleAgent, handleAgentMcp } from "./agent.js";
 
 const ALLOWED_ORIGINS = new Set([
   "https://werepairsubzero.com",
@@ -154,6 +154,9 @@ export default {
     const { pathname } = new URL(request.url);
     if (pathname === "/agent" || pathname === "/agent/") {
       return handleAgent(request, env, ctx, processBooking);
+    }
+    if (pathname === "/mcp" || pathname === "/mcp/") {
+      return handleAgentMcp(request, env, ctx, processBooking);
     }
     if (pathname === "/robots.txt") {
       return new Response("User-agent: *\nAllow: /\n", { headers: { "Content-Type": "text/plain" } });

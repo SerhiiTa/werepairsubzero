@@ -27,6 +27,7 @@ Last updated: November 28, 2026
 - Describe tools: GET https://werepairsubzero-booking.werepairsubzero.workers.dev/agent
 - Run a tool: POST the same URL with {"tool": "...", "arguments": {...}}
 - OpenAPI description: https://werepairsubzero.com/openapi.json
+- MCP server (Streamable HTTP, same tools): https://werepairsubzero-booking.werepairsubzero.workers.dev/mcp
 - Tools: check_service_area, get_pricing, request_repair, request_callback
 - A repair request is not a confirmed appointment; staff call to confirm.
 - Prices are starting prices; never promise a final price.

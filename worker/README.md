@@ -148,3 +148,27 @@ Identical requests are de-duplicated for 24 hours.
 Deploy the Worker (`wrangler deploy`) **before** publishing site pages that
 advertise this API. If you change tools, update `public/openapi.json` and
 `public/llms.txt` too.
+
+## MCP server (`/mcp`)
+
+The same four tools over the Model Context Protocol (Streamable HTTP, no
+sessions, no authentication), for both the `2026-07-28` revision and the older
+`initialize` handshake (`2025-03-26` to `2025-11-25`). Protocol code is in
+`src/mcp.js`; tool definitions and limits are shared with `/agent`.
+
+URL: `https://werepairsubzero-booking.werepairsubzero.workers.dev/mcp`
+
+### Official MCP Registry
+
+`server.json` is the registry listing (`com.werepairsubzero/booking`).
+Domain ownership is proved with a DNS TXT record on `werepairsubzero.com`:
+
+```bash
+brew install mcp-publisher
+cd worker
+bash mcp-publish.sh key werepairsubzero.com       # once; add the printed TXT record
+bash mcp-publish.sh publish werepairsubzero.com   # after deploying the Worker
+```
+
+Published versions cannot be overwritten: raise `version` in `server.json`
+before publishing a change.
