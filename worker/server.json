@@ -3,12 +3,24 @@
   "name": "com.werepairsubzero/booking",
   "title": "WeRepairSubZero",
   "description": "Sub-Zero appliance repair in the Houston, TX area: ZIP check, pricing and repair requests.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://werepairsubzero.com",
+  "icons": [
+    {
+      "src": "https://werepairsubzero.com/mcp-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["256x256"]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://werepairsubzero-booking.werepairsubzero.workers.dev/mcp"
     }
-  ]
+  ],
+  "repository": {
+    "url": "https://github.com/SerhiiTa/werepairsubzero",
+    "source": "github",
+    "subfolder": "worker"
+  }
 }
