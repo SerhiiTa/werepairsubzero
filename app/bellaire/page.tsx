@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata, cityServiceSchema } from "../lib/seo";
 import CityPageClient from "../components/CityPageClient";
 import type { CityData } from "../components/CityPageClient";
 
-export const metadata: Metadata = {
-  title: "Sub-Zero Repair Bellaire TX | WeRepairSubZero.com",
-  description:
-    "Sub-Zero repair in Bellaire, TX. Local independent specialists. No corporate markup. Serving ZIP 77401. Call (346) 413-8813.",
-  alternates: { canonical: "https://werepairsubzero.com/bellaire/" },
-};
+export const metadata = pageMetadata(
+  "/bellaire/",
+  "Sub-Zero Repair Bellaire TX | WeRepairSubZero.com",
+  "Sub-Zero repair in Bellaire, TX. Local independent specialists. No corporate markup. Serving ZIP 77401. Call (346) 413-8813."
+);
 
 const data: CityData = {
   city: "Bellaire",
@@ -16,26 +15,11 @@ const data: CityData = {
     "Bellaire — the \"City of Homes\" — is one of Houston's most sought-after residential enclaves, with custom homes frequently equipped with Sub-Zero refrigeration systems. Located minutes from the Texas Medical Center and the Galleria, Bellaire homeowners expect fast, expert service. We deliver.",
   photo: "/IMG_3558.jpeg",
   photoAlt: "Sub-Zero refrigerator repair Bellaire TX",
-  localBusinessSchema: {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "WeRepairSubZero - Bellaire Sub-Zero Repair",
-    description: "Independent Sub-Zero repair specialists serving Bellaire TX (ZIP 77401). No corporate markup. EPA 608 certified.",
-    url: "https://werepairsubzero.com/bellaire/",
-    telephone: "+13464138813",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "11020 Katy Fwy Suite #117",
-      addressLocality: "Houston",
-      addressRegion: "TX",
-      postalCode: "77043",
-      addressCountry: "US",
-    },
-    geo: { "@type": "GeoCoordinates", latitude: 29.7058, longitude: -95.4586 },
-    openingHours: "Mo-Sa 08:00-18:00",
-    priceRange: "$$",
-    areaServed: "Bellaire, TX",
-  },
+  serviceSchema: cityServiceSchema(
+    "Bellaire",
+    "/bellaire/",
+    "Independent Sub-Zero repair specialists serving Bellaire TX (ZIP 77401). No corporate markup. EPA 608 certified."
+  ),
   breadcrumbSchema: {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

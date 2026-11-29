@@ -132,3 +132,18 @@ wrangler deploy
 No further GitHub secrets or DNS changes are needed — the Worker runs on
 Cloudflare's free `workers.dev` subdomain and is independent of GitHub Pages
 and Hostinger DNS.
+
+## AI agent API (`/agent`)
+
+`GET <worker-url>/agent` describes the tools; `POST` runs one:
+`{"tool": "...", "arguments": {...}}`. Tools: `check_service_area`,
+`get_pricing`, `request_repair`, `request_callback` (see `src/agent.js`).
+
+Write requests need `customer_confirmed: true`, go through the same
+CRM → Telegram → KV pipeline as the form, and are marked as sent by an AI
+agent. Limits (approximate, KV based): 5 per hour per IP, 30 per day in total.
+Identical requests are de-duplicated for 24 hours.
+
+Deploy the Worker (`wrangler deploy`) **before** publishing site pages that
+advertise this API. If you change tools, update `public/openapi.json` and
+`public/llms.txt` too.

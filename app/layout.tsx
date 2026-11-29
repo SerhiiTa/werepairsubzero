@@ -5,10 +5,12 @@ import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { BookingModalProvider } from "./components/BookingModal";
+import { SITE_URL, BUSINESS_ID, AGENT_API_URL } from "./lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "We Repair Only Sub-Zero | Houston Sub-Zero Repair Specialists",
   description:
     "Independent Sub-Zero repair specialists in Houston. EPA 608 certified technicians. Serving River Oaks, Memorial, Katy, Sugar Land and surrounding areas. Call (346) 413-8813.",
@@ -31,11 +33,22 @@ export const viewport: Viewport = {
 const schema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
+  "@id": BUSINESS_ID,
   name: "WeRepairSubZero",
   description:
-    "Sub-Zero exclusive repair specialists in Houston. 20+ years experience in industrial electronics and refrigeration systems.",
-  url: "https://werepairsubzero.com",
+    "Independent Sub-Zero refrigerator and freezer repair in the Houston area. We service Sub-Zero only. Not affiliated with or authorized by Sub-Zero Group, Inc.",
+  url: SITE_URL,
   telephone: "+13464138813",
+  email: "info@werepairsubzero.com",
+  image: `${SITE_URL}/kitchen-whyus.jpg`,
+  logo: `${SITE_URL}/logo.png`,
+  makesOffer: {
+    "@type": "Offer",
+    price: "120",
+    priceCurrency: "USD",
+    description: "Diagnostic / service call, waived if the repair proceeds",
+    itemOffered: { "@type": "Service", name: "Sub-Zero diagnostic visit" },
+  },
   address: {
     "@type": "PostalAddress",
     streetAddress: "11020 Katy Fwy Suite #117",
@@ -66,6 +79,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <head>
+        <link rel="service-desc" type="application/openapi+json" href="/openapi.json" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+        <link rel="alternate" type="application/json" href={AGENT_API_URL} title="Agent booking API" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}

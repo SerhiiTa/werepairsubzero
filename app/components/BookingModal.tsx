@@ -7,6 +7,7 @@ import {
   ReactNode,
   FormEvent,
   useEffect,
+  useId,
 } from "react";
 import { X, CheckCircle } from "lucide-react";
 
@@ -59,7 +60,8 @@ const allTouched: Touched = {
 function getMinDate() {
   const d = new Date();
   d.setDate(d.getDate() + 1);
-  return d.toISOString().split("T")[0];
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
 function isSunday(dateStr: string) {
@@ -79,7 +81,7 @@ function formatPhone(raw: string): string {
 const validate: Record<FormField, (v: string) => string> = {
   name: (v) => {
     if (!v.trim()) return "Name is required.";
-    if (!/^[a-zA-Z\s]{2,}$/.test(v.trim())) return "At least 2 characters, letters only.";
+    if (!/^[A-Za-zÀ-ÖØ-öø-ÿ\s'’.-]{2,}$/.test(v.trim())) return "At least 2 characters, letters only.";
     return "";
   },
   phone: (v) => {
@@ -124,48 +126,27 @@ function isFormValid(form: typeof emptyForm): boolean {
   return (Object.keys(form) as FormField[]).every((k) => validate[k](form[k]) === "");
 }
 
-// ── provider + modal UI ───────────────────────────────────────────────────────
+// ── booking form (used by the modal and by /book/) ────────────────────────────
 
-export function BookingModalProvider({ children }: { children: ReactNode }) {
-  const [isOpen, setIsOpen] = useState(false);
+export function BookingForm({ onClose }: { onClose?: () => void }) {
   const [form, setForm] = useState(emptyForm);
   const [touched, setTouched] = useState<Touched>(allUntouched);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  // Set after mount: the page is pre-rendered at build time.
+  const [minDate, setMinDate] = useState("");
+  useEffect(() => setMinDate(getMinDate()), []);
+  const uid = useId();
 
   // One id per booking/form session — stable across repeated Submit presses
   // (e.g. customer retries after a timeout) so the Worker/WRA never sees a
-  // retried submission as a new, separate booking. A new id is generated
-  // only when a new session starts: on openModal (also covers "previous
-  // booking confirmed, form reset for a new booking", since openModal is
-  // what resets the form).
+  // retried submission as a new, separate booking. Each time the form is
+  // mounted (modal opened, /book/ loaded) is a new session.
   const providerEventIdRef = useRef<string>("");
   // Synchronous guard: `submitting` state only disables the button after a
   // re-render, so a fast double tap could otherwise fire two requests.
   const inFlightRef = useRef(false);
-
-  const openModal = () => {
-    setIsOpen(true);
-    setSuccess(false);
-    setSubmitError(null);
-    setForm(emptyForm);
-    setTouched(allUntouched);
-    providerEventIdRef.current = `werepairsubzero-${crypto.randomUUID()}`;
-  };
-
-  const closeModal = () => setIsOpen(false);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeModal(); };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [isOpen]);
 
   const touch = (field: FormField) => () =>
     setTouched((t) => ({ ...t, [field]: true }));
@@ -184,10 +165,8 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
     setTouched(allTouched);
     if (!isFormValid(form)) return;
 
-    // Reuse the id generated for this booking session (see openModal) so a
-    // second Submit press — e.g. after a timeout — carries the SAME id.
-    // Fallback only guards against an unexpected empty ref; normal flow
-    // always has one set by openModal before the form can be submitted.
+    // Create the id on the first Submit of this session and reuse it, so a
+    // second press — e.g. after a timeout — carries the SAME id.
     if (!providerEventIdRef.current) {
       providerEventIdRef.current = `werepairsubzero-${crypto.randomUUID()}`;
     }
@@ -258,6 +237,216 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
     ) : null;
 
   return (
+    success ? (
+      <div className="text-center py-10">
+        <CheckCircle size={52} className="text-[#1D4ED8] mx-auto mb-4" />
+        <h3 className="text-xl font-black text-[#1E293B] mb-2">Thank you!</h3>
+        <p className="text-slate-500">We&apos;ll confirm your appointment shortly.</p>
+        <button
+          onClick={onClose ?? (() => window.location.assign("/"))}
+          className="mt-8 bg-[#1D4ED8] text-white px-8 py-3 rounded-lg font-bold text-sm hover:bg-[#1e40af] transition"
+        >
+          {onClose ? "Close" : "Back to home"}
+        </button>
+      </div>
+    ) : (
+      <form onSubmit={handleSubmit} noValidate className="space-y-4">
+        {/* Name + Phone */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label htmlFor={`${uid}-name`} className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wide">
+              Full Name *
+            </label>
+            <input
+              type="text"
+              placeholder="John Smith"
+              id={`${uid}-name`}
+              name="name"
+              autoComplete="name"
+              required
+              value={form.name}
+              onChange={set("name")}
+              onBlur={touch("name")}
+              className={fieldClass("name")}
+            />
+            <ErrorMsg field="name" />
+          </div>
+          <div>
+            <label htmlFor={`${uid}-phone`} className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wide">
+              Phone *
+            </label>
+            <input
+              type="tel"
+              placeholder="(713) 000-0000"
+              id={`${uid}-phone`}
+              name="phone"
+              autoComplete="tel"
+              required
+              value={form.phone}
+              onChange={set("phone")}
+              onBlur={touch("phone")}
+              className={fieldClass("phone")}
+            />
+            <ErrorMsg field="phone" />
+          </div>
+        </div>
+
+        {/* Address + ZIP */}
+        <div className="grid grid-cols-3 gap-4">
+          <div className="col-span-2">
+            <label htmlFor={`${uid}-address`} className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wide">
+              Address *
+            </label>
+            <input
+              type="text"
+              placeholder="123 Main St, Houston"
+              id={`${uid}-address`}
+              name="address"
+              autoComplete="street-address"
+              required
+              value={form.address}
+              onChange={set("address")}
+              onBlur={touch("address")}
+              className={fieldClass("address")}
+            />
+            <ErrorMsg field="address" />
+          </div>
+          <div>
+            <label htmlFor={`${uid}-zip`} className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wide">
+              ZIP *
+            </label>
+            <input
+              type="text"
+              placeholder="77001"
+              maxLength={5}
+              id={`${uid}-zip`}
+              name="zip"
+              autoComplete="postal-code"
+              required
+              value={form.zip}
+              onChange={set("zip")}
+              onBlur={touch("zip")}
+              className={fieldClass("zip")}
+            />
+            <ErrorMsg field="zip" />
+          </div>
+        </div>
+
+        {/* Issue */}
+        <div>
+          <label htmlFor={`${uid}-issue`} className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wide">
+            Describe the Issue *
+          </label>
+          <textarea
+            rows={3}
+            placeholder="e.g. Fridge not cooling, ice maker not working…"
+            id={`${uid}-issue`}
+            name="issue"
+            autoComplete="off"
+            required
+            value={form.issue}
+            onChange={set("issue")}
+            onBlur={touch("issue")}
+            className={fieldClass("issue") + " resize-none"}
+          />
+          <div className="flex justify-between items-start">
+            <ErrorMsg field="issue" />
+            <span className={`text-xs ml-auto mt-1 ${form.issue.trim().length < 10 ? "text-slate-400" : "text-green-500"}`}>
+              {form.issue.trim().length}/10
+            </span>
+          </div>
+        </div>
+
+        {/* Date + Time */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label htmlFor={`${uid}-date`} className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wide">
+              Preferred Date * (Mon – Sat)
+            </label>
+            <input
+              type="date"
+              min={minDate || undefined}
+              id={`${uid}-date`}
+              name="date"
+              autoComplete="off"
+              required
+              value={form.date}
+              onChange={set("date")}
+              onBlur={touch("date")}
+              className={fieldClass("date")}
+            />
+            <ErrorMsg field="date" />
+          </div>
+          <div>
+            <label htmlFor={`${uid}-time`} className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wide">
+              Preferred Time *
+            </label>
+            <select
+              id={`${uid}-time`}
+              name="time"
+              autoComplete="off"
+              required
+              value={form.time}
+              onChange={set("time")}
+              onBlur={touch("time")}
+              className={fieldClass("time") + " bg-white cursor-pointer"}
+            >
+              <option value="">— select —</option>
+              {TIME_SLOTS.map((s) => (
+                <option key={s.value} value={s.value}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+            <ErrorMsg field="time" />
+          </div>
+        </div>
+
+        {/* Submit */}
+        <div className="pt-2">
+          <button
+            type="submit"
+            disabled={submitting}
+            className="w-full bg-[#1D4ED8] text-white py-3.5 rounded-lg font-bold text-base hover:bg-[#1e40af] transition disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {submitting ? "Sending…" : "Request Appointment"}
+          </button>
+          {submitError ? (
+            <p className="text-red-500 text-xs text-center mt-3">
+              {submitError}
+            </p>
+          ) : (
+            <p className="text-xs text-center text-slate-400 mt-3">
+              We&apos;ll call to confirm within 30 minutes.
+            </p>
+          )}
+        </div>
+      </form>
+    )
+  );
+}
+
+// ── provider + modal UI ───────────────────────────────────────────────────────
+
+export function BookingModalProvider({ children }: { children: ReactNode }) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const openModal = () => setIsOpen(true);
+
+  const closeModal = () => setIsOpen(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeModal(); };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  return (
     <BookingContext.Provider value={{ openModal }}>
       {children}
 
@@ -273,7 +462,7 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
             <div className="sticky top-0 bg-white rounded-t-2xl flex items-center justify-between px-6 pt-6 pb-4 border-b border-slate-100 z-10">
               <div>
                 <h2 className="text-xl font-black text-[#1E293B]">Book a Service Appointment</h2>
-                <p className="text-sm text-slate-500 mt-0.5">Mon – Sat · 7:00 AM – 7:00 PM</p>
+                <p className="text-sm text-slate-500 mt-0.5">Mon – Sat · 8:00 AM – 6:00 PM</p>
               </div>
               <button
                 onClick={closeModal}
@@ -285,164 +474,7 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
             </div>
 
             <div className="px-6 py-6">
-              {success ? (
-                <div className="text-center py-10">
-                  <CheckCircle size={52} className="text-[#1D4ED8] mx-auto mb-4" />
-                  <h3 className="text-xl font-black text-[#1E293B] mb-2">Thank you!</h3>
-                  <p className="text-slate-500">We&apos;ll confirm your appointment shortly.</p>
-                  <button
-                    onClick={closeModal}
-                    className="mt-8 bg-[#1D4ED8] text-white px-8 py-3 rounded-lg font-bold text-sm hover:bg-[#1e40af] transition"
-                  >
-                    Close
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-4">
-                  {/* Name + Phone */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wide">
-                        Full Name *
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="John Smith"
-                        value={form.name}
-                        onChange={set("name")}
-                        onBlur={touch("name")}
-                        className={fieldClass("name")}
-                      />
-                      <ErrorMsg field="name" />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wide">
-                        Phone *
-                      </label>
-                      <input
-                        type="tel"
-                        placeholder="(713) 000-0000"
-                        value={form.phone}
-                        onChange={set("phone")}
-                        onBlur={touch("phone")}
-                        className={fieldClass("phone")}
-                      />
-                      <ErrorMsg field="phone" />
-                    </div>
-                  </div>
-
-                  {/* Address + ZIP */}
-                  <div className="grid grid-cols-3 gap-4">
-                    <div className="col-span-2">
-                      <label className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wide">
-                        Address *
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="123 Main St, Houston"
-                        value={form.address}
-                        onChange={set("address")}
-                        onBlur={touch("address")}
-                        className={fieldClass("address")}
-                      />
-                      <ErrorMsg field="address" />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wide">
-                        ZIP *
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="77001"
-                        maxLength={5}
-                        value={form.zip}
-                        onChange={set("zip")}
-                        onBlur={touch("zip")}
-                        className={fieldClass("zip")}
-                      />
-                      <ErrorMsg field="zip" />
-                    </div>
-                  </div>
-
-                  {/* Issue */}
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wide">
-                      Describe the Issue *
-                    </label>
-                    <textarea
-                      rows={3}
-                      placeholder="e.g. Fridge not cooling, ice maker not working…"
-                      value={form.issue}
-                      onChange={set("issue")}
-                      onBlur={touch("issue")}
-                      className={fieldClass("issue") + " resize-none"}
-                    />
-                    <div className="flex justify-between items-start">
-                      <ErrorMsg field="issue" />
-                      <span className={`text-xs ml-auto mt-1 ${form.issue.trim().length < 10 ? "text-slate-400" : "text-green-500"}`}>
-                        {form.issue.trim().length}/10
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Date + Time */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wide">
-                        Preferred Date * (Mon – Sat)
-                      </label>
-                      <input
-                        type="date"
-                        min={getMinDate()}
-                        value={form.date}
-                        onChange={set("date")}
-                        onBlur={touch("date")}
-                        className={fieldClass("date")}
-                      />
-                      <ErrorMsg field="date" />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wide">
-                        Preferred Time *
-                      </label>
-                      <select
-                        value={form.time}
-                        onChange={set("time")}
-                        onBlur={touch("time")}
-                        className={fieldClass("time") + " bg-white cursor-pointer"}
-                      >
-                        <option value="">— select —</option>
-                        {TIME_SLOTS.map((s) => (
-                          <option key={s.value} value={s.value}>
-                            {s.label}
-                          </option>
-                        ))}
-                      </select>
-                      <ErrorMsg field="time" />
-                    </div>
-                  </div>
-
-                  {/* Submit */}
-                  <div className="pt-2">
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="w-full bg-[#1D4ED8] text-white py-3.5 rounded-lg font-bold text-base hover:bg-[#1e40af] transition disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      {submitting ? "Sending…" : "Request Appointment"}
-                    </button>
-                    {submitError ? (
-                      <p className="text-red-500 text-xs text-center mt-3">
-                        {submitError}
-                      </p>
-                    ) : (
-                      <p className="text-xs text-center text-slate-400 mt-3">
-                        We&apos;ll call to confirm within 30 minutes.
-                      </p>
-                    )}
-                  </div>
-                </form>
-              )}
+              <BookingForm onClose={closeModal} />
             </div>
           </div>
         </div>

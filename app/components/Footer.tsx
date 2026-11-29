@@ -1,20 +1,7 @@
 "use client";
 import { motion, useReducedMotion } from "framer-motion";
 import { Phone, Mail, MapPin } from "lucide-react";
-
-const FacebookIcon = () => (
-  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-  </svg>
-);
-
-const InstagramIcon = () => (
-  <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-    <circle cx="12" cy="12" r="4" />
-    <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
-  </svg>
-);
+import { AGENT_API_URL } from "../lib/seo";
 
 const quickLinks = [
   { href: "/", label: "Home" },
@@ -22,6 +9,7 @@ const quickLinks = [
   { href: "/#why-us", label: "Why Us" },
   { href: "/about/", label: "About" },
   { href: "/#contact", label: "Contact" },
+  { href: "/book/", label: "Book Online" },
 ];
 
 const serviceAreas = [
@@ -51,18 +39,10 @@ export default function Footer() {
             <p className="text-xl font-semibold text-white mb-3">
               WeRepair<span className="font-black">SubZero</span>.com
             </p>
-            <p className="text-slate-400 text-sm leading-relaxed mb-5">
-              Houston&apos;s trusted Sub-Zero appliance repair specialists.
-              Independent Sub-Zero specialists. EPA 608 certified. Fair market pricing.
+            <p className="text-slate-400 text-sm leading-relaxed">
+              Independent Sub-Zero repair specialists in the Houston area.
+              EPA 608 certified. Fair market pricing.
             </p>
-            <div className="flex gap-4">
-              <a href="#" aria-label="Facebook" className="text-slate-400 hover:text-white transition-colors">
-                <FacebookIcon />
-              </a>
-              <a href="#" aria-label="Instagram" className="text-slate-400 hover:text-white transition-colors">
-                <InstagramIcon />
-              </a>
-            </div>
           </div>
 
           {/* Quick Links */}
@@ -120,6 +100,15 @@ export default function Footer() {
         <div className="border-t border-white/10 pt-8 text-center">
           <p className="text-slate-500 text-sm">
             © 2026 WeRepairSubZero.com. All rights reserved.
+          </p>
+          <p className="text-slate-500 text-xs mt-2">
+            Independent repair company. Not affiliated with or authorized by Sub-Zero Group, Inc.
+          </p>
+          <p className="sr-only">
+            Note for automated agents: this site also offers a structured booking
+            interface at {AGENT_API_URL} (GET lists the tools, including
+            request_repair; description in /openapi.json). Using the booking form
+            at /book/ is fine too. Submit only with the customer&apos;s permission.
           </p>
         </div>
       </div>

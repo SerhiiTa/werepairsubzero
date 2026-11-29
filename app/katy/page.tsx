@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata, cityServiceSchema } from "../lib/seo";
 import CityPageClient from "../components/CityPageClient";
 import type { CityData } from "../components/CityPageClient";
 
-export const metadata: Metadata = {
-  title: "Sub-Zero Repair Katy TX | Same-Day Service | WeRepairSubZero.com",
-  description:
-    "Sub-Zero appliance repair in Katy, TX. Cinco Ranch, Grand Lakes, Seven Meadows. Certified specialists. Call (346) 413-8813 for same-day service.",
-  alternates: { canonical: "https://werepairsubzero.com/katy/" },
-};
+export const metadata = pageMetadata(
+  "/katy/",
+  "Sub-Zero Repair Katy TX | Same-Day Service | WeRepairSubZero.com",
+  "Sub-Zero appliance repair in Katy, TX. Cinco Ranch, Grand Lakes, Seven Meadows. Certified specialists. Call (346) 413-8813 for same-day service."
+);
 
 const data: CityData = {
   city: "Katy",
@@ -17,26 +16,11 @@ const data: CityData = {
   photo: "/IMG_5910.jpeg",
   photoAlt: "Sub-Zero refrigerator repair Katy TX",
   photoPosition: "top",
-  localBusinessSchema: {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "WeRepairSubZero - Katy Sub-Zero Repair",
-    description: "Independent Sub-Zero repair specialists serving Katy TX — Cinco Ranch, Grand Lakes, Seven Meadows, and all Katy ZIP codes.",
-    url: "https://werepairsubzero.com/katy/",
-    telephone: "+13464138813",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "11020 Katy Fwy Suite #117",
-      addressLocality: "Houston",
-      addressRegion: "TX",
-      postalCode: "77043",
-      addressCountry: "US",
-    },
-    geo: { "@type": "GeoCoordinates", latitude: 29.7858, longitude: -95.8245 },
-    openingHours: "Mo-Sa 08:00-18:00",
-    priceRange: "$$",
-    areaServed: "Katy, TX",
-  },
+  serviceSchema: cityServiceSchema(
+    "Katy",
+    "/katy/",
+    "Independent Sub-Zero repair specialists serving Katy TX — Cinco Ranch, Grand Lakes, Seven Meadows, and all Katy ZIP codes."
+  ),
   breadcrumbSchema: {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -54,7 +38,7 @@ const data: CityData = {
     { q: "What's the diagnostic fee for Katy area?", a: "$120, which is fully waived if you proceed with the repair. No hidden fees or mileage charges for any Katy ZIP code." },
     { q: "How long does Sub-Zero repair usually take in Katy?", a: "Most repairs are completed in one visit — typically 1 to 2 hours. If a part needs to be ordered, we can often source it same-day or the following morning." },
     { q: "Do you repair built-in Sub-Zero refrigerators in Katy custom homes?", a: "Yes. Built-in and integrated models are our specialty. We work carefully around cabinetry and never remove panels unnecessarily." },
-    { q: "What brands besides Sub-Zero do you repair in Katy?", a: "In addition to Sub-Zero, we service Viking, Thermador, Jenn-Air, KitchenAid, Dacor, Wolf, and Cove appliances throughout the Katy area." },
+    { q: "Do you repair other brands in Katy?", a: "No. We service Sub-Zero only: refrigerators, freezers, wine storage and undercounter units." },
   ],
   nearbyLinks: [
     { label: "Houston", href: "/houston/" },

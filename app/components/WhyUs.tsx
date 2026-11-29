@@ -4,7 +4,8 @@ import { CheckCircle } from "lucide-react";
 
 const checkmarks = [
   "Specialists in Sub-Zero only",
-  "Over 10 years of local experience",
+  "20+ years in industrial automation & electronics",
+  "$120 diagnostic, waived with repair",
   "Upfront pricing, no hidden fees",
   "Satisfaction guaranteed",
 ];
@@ -60,7 +61,7 @@ export default function WhyUs() {
             </ul>
 
             <motion.a
-              href="#about"
+              href="/about/"
               className="inline-flex items-center gap-2 bg-[#1D4ED8] text-white px-6 py-3 rounded-lg font-bold"
               whileHover={shouldReduce ? {} : { scale: 1.03 }}
               whileTap={shouldReduce ? {} : { scale: 0.97 }}

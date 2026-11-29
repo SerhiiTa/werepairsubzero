@@ -14,6 +14,8 @@
 // encrypted secret store (env.*) — never in git, never in the browser bundle,
 // never logged. KV binding: env.BOOKINGS_KV (see wrangler.toml).
 
+import { handleAgent } from "./agent.js";
+
 const ALLOWED_ORIGINS = new Set([
   "https://werepairsubzero.com",
   "https://www.werepairsubzero.com",
@@ -112,14 +114,22 @@ async function processBooking(lead, env) {
   }
   if (!crmSaved) console.error(`WRA CRM failed twice for ${providerEventId}`);
 
+  const crmLine = crmSaved ? "CRM: saved" : "⚠️ CRM FAILED — save this lead manually";
   const text =
-    `🔧 New Booking — WeRepairSubZero\n\n` +
-    `👤 Name: ${lead.name}\n` +
-    `📞 Phone: ${lead.phone}\n` +
-    `📍 Address: ${lead.address}, ZIP: ${lead.zip}\n` +
-    `📅 Date: ${formatDateForDisplay(lead.date)}, Time: ${lead.time}\n` +
-    `🔧 Issue: ${lead.issue}\n\n` +
-    (crmSaved ? "CRM: saved" : "⚠️ CRM FAILED — save this lead manually");
+    (lead.source === "ai-agent" ? "🤖 Sent by an AI agent (verify by phone)\n" : "") +
+    (lead.callback
+      ? `📲 Callback Request — WeRepairSubZero\n\n` +
+        `👤 Name: ${lead.name}\n` +
+        `📞 Phone: ${lead.phone}\n` +
+        `🔧 Issue: ${lead.issue}\n\n`
+      : `🔧 New Booking — WeRepairSubZero\n\n` +
+        `👤 Name: ${lead.name}\n` +
+        `📞 Phone: ${lead.phone}\n` +
+        `📍 Address: ${lead.address}, ZIP: ${lead.zip}` +
+        `${lead.outsideArea ? " (outside listed area)" : ""}\n` +
+        `📅 Date: ${formatDateForDisplay(lead.date)}, Time: ${lead.time}\n` +
+        `🔧 Issue: ${lead.issue}\n\n`) +
+    crmLine;
 
   const telegramSent = await sendToTelegram(text, env);
   if (!telegramSent) console.error(`Telegram notification failed for ${providerEventId}`);
@@ -140,6 +150,15 @@ async function processBooking(lead, env) {
 
 export default {
   async fetch(request, env, ctx) {
+    // AI-agent interface: public, so it comes before the website origin check.
+    const { pathname } = new URL(request.url);
+    if (pathname === "/agent" || pathname === "/agent/") {
+      return handleAgent(request, env, ctx, processBooking);
+    }
+    if (pathname === "/robots.txt") {
+      return new Response("User-agent: *\nAllow: /\n", { headers: { "Content-Type": "text/plain" } });
+    }
+
     const origin = request.headers.get("Origin") || "";
     const headers = corsHeaders(origin);
 

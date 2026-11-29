@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata, cityServiceSchema } from "../lib/seo";
 import CityPageClient from "../components/CityPageClient";
 import type { CityData } from "../components/CityPageClient";
 
-export const metadata: Metadata = {
-  title: "Sub-Zero Repair Sugar Land TX | WeRepairSubZero.com",
-  description:
-    "Sub-Zero repair in Sugar Land, TX. Serving First Colony, Telfair, New Territory. Independent EPA 608 certified specialists. Call (346) 413-8813.",
-  alternates: { canonical: "https://werepairsubzero.com/sugar-land/" },
-};
+export const metadata = pageMetadata(
+  "/sugar-land/",
+  "Sub-Zero Repair Sugar Land TX | WeRepairSubZero.com",
+  "Sub-Zero repair in Sugar Land, TX. Serving First Colony, Telfair, New Territory. Independent EPA 608 certified specialists. Call (346) 413-8813."
+);
 
 const data: CityData = {
   city: "Sugar Land",
@@ -16,26 +15,11 @@ const data: CityData = {
     "Sugar Land's upscale communities — First Colony, Telfair, Riverstone, and New Territory — are known for high-end kitchen appliances including Sub-Zero refrigerators and freezers. We provide expert repair service throughout Sugar Land and the Fort Bend County area.",
   photo: "/IMG_2886.jpeg",
   photoAlt: "Sub-Zero refrigerator repair Sugar Land TX",
-  localBusinessSchema: {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "WeRepairSubZero - Sugar Land Sub-Zero Repair",
-    description: "Independent Sub-Zero repair specialists serving Sugar Land TX — First Colony, Telfair, Riverstone, New Territory, and Fort Bend County.",
-    url: "https://werepairsubzero.com/sugar-land/",
-    telephone: "+13464138813",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "11020 Katy Fwy Suite #117",
-      addressLocality: "Houston",
-      addressRegion: "TX",
-      postalCode: "77043",
-      addressCountry: "US",
-    },
-    geo: { "@type": "GeoCoordinates", latitude: 29.6196, longitude: -95.6349 },
-    openingHours: "Mo-Sa 08:00-18:00",
-    priceRange: "$$",
-    areaServed: "Sugar Land, TX",
-  },
+  serviceSchema: cityServiceSchema(
+    "Sugar Land",
+    "/sugar-land/",
+    "Independent Sub-Zero repair specialists serving Sugar Land TX — First Colony, Telfair, Riverstone, New Territory, and Fort Bend County."
+  ),
   breadcrumbSchema: {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

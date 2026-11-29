@@ -1,22 +1,18 @@
 User-agent: *
 Allow: /
-Sitemap: https://werepairsubzero.com/sitemap.xml
 
-# AI crawlers
+# AI search, assistants and crawlers
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
 User-agent: GPTBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
 User-agent: PerplexityBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
 User-agent: cohere-ai
 Allow: /
 
-User-agent: Grokbot
-Allow: /
+Sitemap: https://werepairsubzero.com/sitemap.xml

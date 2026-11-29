@@ -22,7 +22,7 @@ export interface CityData {
   photo: string;
   photoAlt: string;
   photoPosition?: string;
-  localBusinessSchema: object;
+  serviceSchema: object;
   breadcrumbSchema: object;
   faqs: CityFAQ[];
   nearbyLinks: NearbyLink[];
@@ -118,7 +118,7 @@ export default function CityPageClient({ data }: { data: CityData }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data.localBusinessSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data.serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data.breadcrumbSchema) }} />
 
       <Header />

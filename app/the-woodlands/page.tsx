@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata, cityServiceSchema } from "../lib/seo";
 import CityPageClient from "../components/CityPageClient";
 import type { CityData } from "../components/CityPageClient";
 
-export const metadata: Metadata = {
-  title: "Sub-Zero Repair The Woodlands TX | WeRepairSubZero.com",
-  description:
-    "Sub-Zero appliance repair in The Woodlands, TX. Serving all villages. EPA 608 certified. Fair market pricing. Call (346) 413-8813.",
-  alternates: { canonical: "https://werepairsubzero.com/the-woodlands/" },
-};
+export const metadata = pageMetadata(
+  "/the-woodlands/",
+  "Sub-Zero Repair The Woodlands TX | WeRepairSubZero.com",
+  "Sub-Zero appliance repair in The Woodlands, TX. Serving all villages. EPA 608 certified. Fair market pricing. Call (346) 413-8813."
+);
 
 const data: CityData = {
   city: "The Woodlands",
@@ -16,26 +15,11 @@ const data: CityData = {
     "The Woodlands master-planned community spans multiple villages including Creekside Park, Carlton Woods, and Panther Creek — areas where Sub-Zero appliances are a standard feature in custom-built homes. Our technicians are familiar with The Woodlands' neighborhoods and provide prompt service throughout Montgomery County.",
   photo: "/IMG_3085.jpeg",
   photoAlt: "Sub-Zero refrigerator repair The Woodlands TX",
-  localBusinessSchema: {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "WeRepairSubZero - The Woodlands Sub-Zero Repair",
-    description: "Independent Sub-Zero repair specialists serving The Woodlands TX — all villages including Carlton Woods, Creekside Park, and Panther Creek.",
-    url: "https://werepairsubzero.com/the-woodlands/",
-    telephone: "+13464138813",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "11020 Katy Fwy Suite #117",
-      addressLocality: "Houston",
-      addressRegion: "TX",
-      postalCode: "77043",
-      addressCountry: "US",
-    },
-    geo: { "@type": "GeoCoordinates", latitude: 30.1658, longitude: -95.4613 },
-    openingHours: "Mo-Sa 08:00-18:00",
-    priceRange: "$$",
-    areaServed: "The Woodlands, TX",
-  },
+  serviceSchema: cityServiceSchema(
+    "The Woodlands",
+    "/the-woodlands/",
+    "Independent Sub-Zero repair specialists serving The Woodlands TX — all villages including Carlton Woods, Creekside Park, and Panther Creek."
+  ),
   breadcrumbSchema: {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -46,7 +30,7 @@ const data: CityData = {
     ],
   },
   faqs: [
-    { q: "Do you service Carlton Woods in The Woodlands?", a: "Yes — Carlton Woods, Creekside Park, Panther Creek, and all Woodlands villages are within our service area. Carlton Woods in particular has many homes with Sub-Zero and Wolf appliances." },
+    { q: "Do you service Carlton Woods in The Woodlands?", a: "Yes — Carlton Woods, Creekside Park, Panther Creek, and all Woodlands villages are within our service area. Carlton Woods in particular has many homes with Sub-Zero appliances." },
     { q: "Which Woodlands villages do you cover?", a: "All of them — Grogan's Mill, Panther Creek, Cochran's Crossing, Indian Springs, Sterling Ridge, College Park, and Creekside Park." },
     { q: "Can I get same-day repair in The Woodlands?", a: "Yes. We have technicians who regularly service The Woodlands and can typically accommodate same-day requests Monday through Saturday." },
     { q: "Do you cover the broader Montgomery County area?", a: "Yes — in addition to The Woodlands, we service Conroe, Spring, and other Montgomery County communities within reasonable distance." },
