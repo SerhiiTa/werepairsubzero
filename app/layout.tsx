@@ -18,8 +18,8 @@ export const metadata: Metadata = {
     google: "rurQDPK0kn9jRAUggXMijR8O8xmNrruPeIUrBICA3Qw",
   },
   icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
+    icon: [{ url: "/icon.png", type: "image/png", sizes: "512x512" }],
+    apple: "/icon.png",
   },
 };
 
