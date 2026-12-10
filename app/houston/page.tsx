@@ -2,6 +2,8 @@ import { pageMetadata, cityServiceSchema } from "../lib/seo";
 import CityPageClient from "../components/CityPageClient";
 import type { CityData } from "../components/CityPageClient";
 import { CASES, casePath } from "../lib/cases";
+import { CENTRAL_AREAS } from "../lib/central";
+import { OLDER_MODELS } from "../lib/north";
 
 export const metadata = pageMetadata(
   "/houston/",
@@ -40,11 +42,18 @@ const data: CityData = {
     { q: "What's your service coverage within Houston city limits?", a: "We cover the entire City of Houston — from the Heights and Montrose to Meyerland, Clear Lake, and East Houston. No area is too far." },
     { q: "Are your Houston technicians certified and insured?", a: "Yes. Every specialist in our network is independent, EPA 608 certified for refrigerant handling, and carries personal liability insurance. Credentials available on request." },
   ],
+  areasHeading: "Central Houston Districts and ZIP Codes We Serve",
+  areas: CENTRAL_AREAS,
+  models: OLDER_MODELS,
   cases: CASES.filter((c) => c.facts.some((f) => f.value.startsWith("Houston"))).map((c) => ({ title: c.title, href: casePath(c.slug) })),
   nearbyLinks: [
     { label: "Katy", href: "/katy/" },
     { label: "Bellaire", href: "/bellaire/" },
     { label: "Memorial", href: "/memorial/" },
+    { label: "River Oaks", href: "/river-oaks/" },
+    { label: "Montrose", href: "/montrose/" },
+    { label: "Heights", href: "/heights/" },
+    { label: "West U and Rice", href: "/west-university/" },
   ],
 };
 

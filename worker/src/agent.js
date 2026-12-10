@@ -38,6 +38,12 @@ const SERVICE_ZIPS = [
   ["Montgomery", 77356, 77356],
 ];
 
+// Central Houston districts that have their own page, by ZIP.
+const ZIP_PAGES = {
+  77019: "/river-oaks/", 77027: "/river-oaks/", 77006: "/montrose/",
+  77007: "/heights/", 77008: "/heights/", 77009: "/heights/", 77005: "/west-university/",
+};
+
 // Area pages that exist on the site. Add a city here when its page is published.
 const AREA_PAGES = {
   Houston: "/houston/",
@@ -316,7 +322,7 @@ async function runTool(tool, args, request, env, ctx, processBooking) {
     const city = serviceCity(zip);
     return reply({
       ok: true, zip, in_listed_area: Boolean(city), area: city,
-      ...(city && AREA_PAGES[city] && { page: `${SITE}${AREA_PAGES[city]}` }),
+      ...(city && (ZIP_PAGES[zip] || AREA_PAGES[city]) && { page: `${SITE}${ZIP_PAGES[zip] || AREA_PAGES[city]}` }),
       ...(city && { pricing_note: "Same prices everywhere in the service area; no travel fee." }),
       ...(!city && { message: `Not in the listed area. Call ${PHONE} to confirm.` }),
     });
