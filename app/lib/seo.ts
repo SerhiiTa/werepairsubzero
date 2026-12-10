@@ -32,3 +32,15 @@ export function cityServiceSchema(city: string, path: string, description: strin
     provider: { "@id": BUSINESS_ID },
   };
 }
+
+// Same as cityServiceSchema, but lists each ZIP code served as its own place.
+export function cityServiceSchemaZips(city: string, path: string, description: string, zips: string[]) {
+  return {
+    ...cityServiceSchema(city, path, description),
+    areaServed: zips.map((zip) => ({
+      "@type": "Place",
+      name: `${city}, TX ${zip}`,
+      address: { "@type": "PostalAddress", addressLocality: city, addressRegion: "TX", postalCode: zip, addressCountry: "US" },
+    })),
+  };
+}

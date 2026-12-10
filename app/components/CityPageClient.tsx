@@ -27,6 +27,11 @@ export interface CityData {
   faqs: CityFAQ[];
   nearbyLinks: NearbyLink[];
   cases?: { title: string; href: string }[];
+  /** Places inside this page's area, each with the ZIP codes served. */
+  areas?: { name: string; zips: string; href?: string }[];
+  areasHeading?: string;
+  /** Older Sub-Zero models, with production years from Sub-Zero's own model timelines. */
+  models?: { series: string; models: string; years: string }[];
 }
 
 // ── static data ───────────────────────────────────────────────────────────────
@@ -73,6 +78,15 @@ const WHY_US = [
 
 // ── sub-components ────────────────────────────────────────────────────────────
 
+// FAQ answers may contain [label](/path/) links.
+function renderAnswer(text: string) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return parts.map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    return m ? <a key={i} href={m[2]} className="text-[#1D4ED8] underline">{m[1]}</a> : part;
+  });
+}
+
 function FaqItem({ q, a, index }: { q: string; a: string; index: number }) {
   const [open, setOpen] = useState(false);
   const shouldReduce = useReducedMotion();
@@ -96,7 +110,7 @@ function FaqItem({ q, a, index }: { q: string; a: string; index: number }) {
       </button>
       {open && (
         <div className="px-5 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-100 pt-4">
-          {a}
+          {renderAnswer(a)}
         </div>
       )}
     </motion.div>
@@ -198,6 +212,74 @@ export default function CityPageClient({ data }: { data: CityData }) {
             </div>
           </div>
         </section>
+
+        {/* ZIP codes served */}
+        {data.areas && data.areas.length > 0 && (
+          <section className="py-16 px-4 sm:px-6 bg-white">
+            <div className="max-w-[860px] mx-auto">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#1E293B] mb-6">
+                {data.areasHeading ?? `ZIP Codes We Serve in ${data.city}`}
+              </h2>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-left text-sm sm:text-base">
+                  <thead className="bg-slate-50 text-slate-600">
+                    <tr><th className="px-4 py-3 font-semibold">Area</th><th className="px-4 py-3 font-semibold">ZIP codes</th></tr>
+                  </thead>
+                  <tbody>
+                    {data.areas.map((a) => (
+                      <tr key={a.name} className="border-t border-slate-100">
+                        <td className="px-4 py-3 font-semibold text-[#1E293B]">
+                          {a.href ? <a href={a.href} className="text-[#1D4ED8] underline">{a.name}</a> : a.name}
+                        </td>
+                        <td className="px-4 py-3 text-slate-700">{a.zips}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Older models */}
+        {data.models && data.models.length > 0 && (
+          <section className="py-16 px-4 sm:px-6 bg-slate-50">
+            <div className="max-w-[860px] mx-auto">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#1E293B] mb-4">
+                Older Sub-Zero Models We Repair in {data.city}
+              </h2>
+              <p className="text-slate-700 mb-6">
+                We repair out-of-warranty Sub-Zero refrigerators, including the older 500, 600 and 700 Series units. The years below are the production runs listed on Sub-Zero&apos;s own model timelines. The model number
+                is on the serial tag: for 500 and 600 Series over/under and side-by-side units it is inside the refrigerator door
+                near the top hinge, and for 700 Series units it is inside the cabinet to the left of the upper drawer.
+              </p>
+              <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                <table className="w-full text-left text-sm sm:text-base">
+                  <thead className="bg-slate-50 text-slate-600">
+                    <tr>
+                      <th className="px-4 py-3 font-semibold">Series</th>
+                      <th className="px-4 py-3 font-semibold">Models</th>
+                      <th className="px-4 py-3 font-semibold">Years made</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.models.map((m) => (
+                      <tr key={m.series} className="border-t border-slate-100 align-top">
+                        <td className="px-4 py-3 font-semibold text-[#1E293B]">{m.series}</td>
+                        <td className="px-4 py-3 text-slate-700">{m.models}</td>
+                        <td className="px-4 py-3 text-slate-700">{m.years}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-sm text-slate-500 mt-4">
+                Not sure which model you have? Send us the number from the serial tag when you{" "}
+                <a href="/book/" className="text-[#1D4ED8] underline">book</a>, or call (346) 413-8813.
+              </p>
+            </div>
+          </section>
+        )}
 
         {/* Why Choose Us */}
         <section className="py-16 px-4 sm:px-6 bg-[#0F172A]">

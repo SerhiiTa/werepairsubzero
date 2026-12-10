@@ -20,6 +20,11 @@ const serviceAreas = [
   { href: "/the-woodlands/", label: "The Woodlands" },
   { href: "/bellaire/", label: "Bellaire" },
   { href: "/memorial/", label: "Memorial" },
+  { href: "/montgomery-county/", label: "Montgomery County" },
+  { href: "/conroe/", label: "Conroe" },
+  { href: "/magnolia/", label: "Magnolia" },
+  { href: "/montgomery/", label: "Montgomery" },
+  { href: "/spring/", label: "Spring" },
 ];
 
 export default function Footer() {

@@ -42,6 +42,9 @@ const data: CityData = {
   nearbyLinks: [
     { label: "Houston", href: "/houston/" },
     { label: "Katy", href: "/katy/" },
+    { label: "Montgomery County", href: "/montgomery-county/" },
+    { label: "Conroe", href: "/conroe/" },
+    { label: "Spring", href: "/spring/" },
   ],
 };
 

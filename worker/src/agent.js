@@ -45,6 +45,10 @@ const AREA_PAGES = {
   "Sugar Land": "/sugar-land/",
   "The Woodlands": "/the-woodlands/",
   Bellaire: "/bellaire/",
+  Conroe: "/conroe/",
+  Magnolia: "/magnolia/",
+  Montgomery: "/montgomery/",
+  Spring: "/spring/",
 };
 
 const TIME_WINDOWS = {

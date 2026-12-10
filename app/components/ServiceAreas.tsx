@@ -10,6 +10,10 @@ const areas = [
   { label: "Bellaire", href: "/bellaire/" },
   { label: "Memorial", href: "/memorial/" },
   { label: "River Oaks", href: "/houston/" },
+  { label: "Conroe", href: "/conroe/" },
+  { label: "Magnolia", href: "/magnolia/" },
+  { label: "Montgomery", href: "/montgomery/" },
+  { label: "Spring", href: "/spring/" },
 ];
 
 export default function ServiceAreas() {
