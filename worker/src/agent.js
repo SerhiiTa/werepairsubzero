@@ -43,7 +43,7 @@ const ZIP_PAGES = {
   77019: "/river-oaks/", 77027: "/river-oaks/", 77006: "/montrose/",
   77007: "/heights/", 77008: "/heights/", 77009: "/heights/", 77005: "/west-university/",
   77002: "/midtown/", 77004: "/midtown/", 77056: "/galleria/", 77057: "/galleria/",
-  77024: "/memorial/", 77079: "/memorial/",
+  77024: "/memorial/", 77079: "/memorial/", 77077: "/energy-corridor/",
 };
 
 // Area pages that exist on the site. Add a city here when its page is published.

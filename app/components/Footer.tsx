@@ -26,6 +26,8 @@ const serviceAreas = [
   { href: "/west-university/", label: "West U and Rice" },
   { href: "/galleria/", label: "Galleria" },
   { href: "/midtown/", label: "Midtown" },
+  { href: "/energy-corridor/", label: "Energy Corridor" },
+  { href: "/tanglewood/", label: "Tanglewood" },
   { href: "/montgomery-county/", label: "Montgomery County" },
   { href: "/conroe/", label: "Conroe" },
   { href: "/magnolia/", label: "Magnolia" },

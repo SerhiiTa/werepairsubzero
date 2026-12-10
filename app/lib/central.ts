@@ -10,5 +10,7 @@ export const CENTRAL_AREAS = [
   { name: "Museum District and Midtown", zips: "77002, 77004", href: "/midtown/" },
   { name: "Galleria and Uptown", zips: "77056, 77057", href: "/galleria/" },
   { name: "Memorial", zips: "77024, 77079", href: "/memorial/" },
+  { name: "Energy Corridor", zips: "77077, 77079", href: "/energy-corridor/" },
+  { name: "Tanglewood", zips: "77027, 77056", href: "/tanglewood/" },
   { name: "Bellaire", zips: "77401", href: "/bellaire/" },
 ];

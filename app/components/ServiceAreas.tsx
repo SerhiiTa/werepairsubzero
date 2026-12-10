@@ -15,6 +15,8 @@ const areas = [
   { label: "West U and Rice", href: "/west-university/" },
   { label: "Galleria", href: "/galleria/" },
   { label: "Midtown", href: "/midtown/" },
+  { label: "Energy Corridor", href: "/energy-corridor/" },
+  { label: "Tanglewood", href: "/tanglewood/" },
   { label: "Conroe", href: "/conroe/" },
   { label: "Magnolia", href: "/magnolia/" },
   { label: "Montgomery", href: "/montgomery/" },
