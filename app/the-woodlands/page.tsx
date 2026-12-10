@@ -34,7 +34,7 @@ const data: CityData = {
     { q: "Which Woodlands villages do you cover?", a: "All of them — Grogan's Mill, Panther Creek, Cochran's Crossing, Indian Springs, Sterling Ridge, College Park, and Creekside Park." },
     { q: "Can I get same-day repair in The Woodlands?", a: "Yes. We have technicians who regularly service The Woodlands and can typically accommodate same-day requests Monday through Saturday." },
     { q: "Do you cover the broader Montgomery County area?", a: "Yes — in addition to The Woodlands, we service Conroe, Spring, and other Montgomery County communities within reasonable distance." },
-    { q: "What's the diagnostic fee for The Woodlands?", a: "$120, fully waived if the repair proceeds. No travel surcharge for Woodlands locations — same pricing as Houston." },
+    { q: "What's the diagnostic fee for The Woodlands?", a: "$120, applied toward the work if the repair proceeds. No travel surcharge for Woodlands locations — same pricing as Houston." },
     { q: "What ZIP codes in The Woodlands do you serve?", a: "We cover 77380, 77381, 77382, 77384, 77385, 77386, 77387, 77388, and 77389 — all Woodlands ZIP codes, plus surrounding Spring/Conroe areas." },
     { q: "Do you repair Sub-Zero in Creekside Park?", a: "Yes. Creekside Park is one of The Woodlands' newer villages with many high-end homes featuring Sub-Zero appliances. We service the area regularly." },
     { q: "Do you service The Woodlands near I-45 and Highway 99?", a: "Yes. We cover The Woodlands from the Town Center to Creekside Park, navigating both I-45 and Grand Parkway corridors to reach all communities." },

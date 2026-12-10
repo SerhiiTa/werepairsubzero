@@ -36,7 +36,7 @@ const data: CityData = {
     { q: "Do you serve the Tanglewood neighborhood?", a: "Yes — Tanglewood, between the Galleria and Memorial, is within our regular service area. We're in the neighborhood frequently." },
     { q: "Which Spring Branch ZIP codes do you cover?", a: "We serve 77055 (Spring Branch Central), 77080 (Spring Branch West), and 77043 — our own office ZIP near the Energy Corridor." },
     { q: "Can I get same-day repair in the Memorial area?", a: "Yes. The Memorial corridor is one of our most frequently served areas — same-day availability is common Monday through Saturday." },
-    { q: "What's the diagnostic fee in the Memorial area?", a: "$120, waived with repair. No mileage surcharge for any Memorial Villages or surrounding neighborhoods — same pricing throughout." },
+    { q: "What's the diagnostic fee in the Memorial area?", a: "$120, applied toward the work if the repair proceeds. No mileage surcharge for any Memorial Villages or surrounding neighborhoods — same pricing throughout." },
     { q: "Do you service Hedwig Village and Hilshire Village?", a: "Yes. Both smaller Memorial Villages are within our service area. Same pricing and same-day availability as the larger villages." },
   ],
   nearbyLinks: [

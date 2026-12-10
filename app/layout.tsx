@@ -46,7 +46,7 @@ const schema = {
     "@type": "Offer",
     price: "120",
     priceCurrency: "USD",
-    description: "Diagnostic / service call, waived if the repair proceeds",
+    description: "Diagnostic / service call, applied toward the work if the repair proceeds",
     itemOffered: { "@type": "Service", name: "Sub-Zero diagnostic visit" },
   },
   address: {

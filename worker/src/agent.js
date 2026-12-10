@@ -295,7 +295,7 @@ async function runTool(tool, args, request, env, ctx, processBooking) {
     return reply({
       ok: true,
       currency: "USD",
-      diagnostic: { price: 120, note: "Waived if the repair proceeds" },
+      diagnostic: { price: 120, note: "Applied toward the work if the repair proceeds" },
       maintenance: { starting_price: 285 },
       repair: "Quoted by the technician before work starts",
       warranty: "90 days on labor, 1 year on parts",

@@ -254,7 +254,7 @@ export default function CityPageClient({ data }: { data: CityData }) {
               Schedule Sub-Zero Repair in {data.city}
             </motion.h2>
             <motion.p {...fadeUp(0.08)} className="text-slate-400 mb-10">
-              Same-day appointments Mon–Sat. $120 diagnostic — waived with repair.
+              Same-day appointments Mon–Sat. $120 diagnostic — applied toward the work.
             </motion.p>
             <motion.div {...fadeUp(0.14)} className="flex flex-wrap gap-4 justify-center">
               <motion.button

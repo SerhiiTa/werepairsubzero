@@ -13,7 +13,7 @@ export default function BookClient() {
             Book Sub-Zero Repair
           </h1>
           <p className="text-slate-600 mb-8">
-            Mon – Sat, 8:00 AM – 6:00 PM. $120 diagnostic, waived if the repair
+            Mon – Sat, 8:00 AM – 6:00 PM. $120 diagnostic, applied toward the work if the repair
             proceeds. Prefer to talk? Call{" "}
             <a href="tel:3464138813" className="text-[#1D4ED8] font-semibold">(346) 413-8813</a>.
           </p>

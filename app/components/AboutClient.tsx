@@ -45,7 +45,7 @@ const facts = [
   "Background: 20+ years in industrial automation and electronics",
   "Area: Houston metro, including Katy, Sugar Land, The Woodlands, Spring, Cypress, Pearland, Bellaire, River Oaks and Memorial",
   "Hours: Monday to Saturday, 8am to 6pm",
-  "Diagnostic fee: $120, waived if the repair proceeds. Maintenance from $285",
+  "Diagnostic fee: $120, applied toward the work if the repair proceeds. Maintenance from $285",
   "Warranty: 90 days on labor, 1 year on parts",
   "Specialty: independent service for out-of-warranty Sub-Zero appliances",
   "Contact: (346) 413-8813 | info@werepairsubzero.com",
@@ -54,7 +54,7 @@ const facts = [
 const faqs = [
   {
     q: "How much does Sub-Zero repair cost in Houston?",
-    a: "The diagnostic visit is $120, which is waived if you proceed with the repair. Final repair cost depends on the issue — our technician gives you an exact quote before starting any work.",
+    a: "The diagnostic visit is $120, which is applied toward the work if you proceed with the repair. Final repair cost depends on the issue — our technician gives you an exact quote before starting any work.",
   },
   {
     q: "Do you repair all Sub-Zero models?",
@@ -254,7 +254,7 @@ export default function AboutClient() {
               {...fadeUp(0.08)}
               className="text-slate-400 mb-10 text-base"
             >
-              Same-day appointments available Mon–Sat. Diagnostic fee waived with repair.
+              Same-day appointments available Mon–Sat. Diagnostic fee applied toward the work.
             </motion.p>
             <motion.div {...fadeUp(0.14)} className="flex flex-wrap gap-4 justify-center">
               <motion.button

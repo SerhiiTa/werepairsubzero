@@ -34,7 +34,7 @@ const data: CityData = {
     { q: "Is Bellaire a separate city from Houston?", a: "Yes. Bellaire is an independent city entirely surrounded by Houston. It has its own municipal services, and we treat it as a dedicated service zone — not a Houston suburb." },
     { q: "Can I get same-day Sub-Zero repair in Bellaire?", a: "Yes. Bellaire's central location near the Galleria and West University puts it in a high-priority zone for our technicians. Same-day availability is common." },
     { q: "Do you serve the area near the Texas Medical Center?", a: "Yes. Homes in the Medical Center area, South Main, and surrounding neighborhoods are within our regular Bellaire/Houston service area." },
-    { q: "What's the diagnostic fee in Bellaire?", a: "$120, waived if repair proceeds. No extra charge for Bellaire vs Houston proper — same fair pricing throughout our service area." },
+    { q: "What's the diagnostic fee in Bellaire?", a: "$120, applied toward the work if the repair proceeds. No extra charge for Bellaire vs Houston proper — same fair pricing throughout our service area." },
     { q: "What Sub-Zero models do you see most often in Bellaire?", a: "Bellaire's custom homes typically feature built-in Sub-Zero models — Classic 36\", PRO 48\", and Designer columns. We service all of them." },
     { q: "How quickly can a technician reach Bellaire?", a: "Very quickly — Bellaire's central location means our technicians can usually arrive within 2–3 hours of booking, often the same morning you call." },
     { q: "Do you also service West University Place near Bellaire?", a: "Yes. West University Place is directly adjacent to Bellaire, and we service it under the same terms and pricing. It's within our regular route." },

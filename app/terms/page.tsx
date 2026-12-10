@@ -33,7 +33,7 @@ export default function TermsPage() {
 
       <h2>Prices and warranty</h2>
       <ul>
-        <li>The diagnostic visit is $120, waived if you proceed with the repair. Maintenance starts at $285.</li>
+        <li>The diagnostic visit is $120, applied toward the work if you proceed with the repair. Maintenance starts at $285.</li>
         <li>The final repair price depends on the problem. The technician gives you a quote before starting work.</li>
         <li>Repairs carry a 90-day warranty on labor and a 1-year warranty on parts.</li>
       </ul>

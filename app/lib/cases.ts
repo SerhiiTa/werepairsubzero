@@ -445,7 +445,7 @@ export const CASES: RepairCase[] = [
         id: "booking",
         heading: "If your appliance is out of warranty",
         blocks: [
-          { p: "Our diagnostic visit is $120, and the fee is waived if you proceed with the repair. Repairs carry a 90-day labor warranty and a 1-year parts warranty. You can read [who we are and how we work](/about/) before booking." },
+          { p: "Our diagnostic visit is $120, and the fee is applied toward the work if you proceed with the repair. Repairs carry a 90-day labor warranty and a 1-year parts warranty. You can read [who we are and how we work](/about/) before booking." },
           { p: "These details make the first visit faster:" },
           { list: [
             "The model number from the rating label.",

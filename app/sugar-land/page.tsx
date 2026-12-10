@@ -34,7 +34,7 @@ const data: CityData = {
     { q: "Which Sugar Land ZIP codes do you cover?", a: "We serve 77478 and 77479 (Sugar Land proper), as well as surrounding Fort Bend County communities including Missouri City and Stafford." },
     { q: "Do you service Telfair and Riverstone?", a: "Yes. Both Telfair and Riverstone have high concentrations of Sub-Zero appliances in custom and semi-custom homes. Our technicians service them regularly." },
     { q: "Can I get same-day repair in Sugar Land?", a: "Usually yes — we serve Sugar Land Monday through Saturday with same-day availability most days. Call early in the morning for the best chance." },
-    { q: "What's the diagnostic fee for Sugar Land customers?", a: "$120, waived if repair is performed. No surcharge for Fort Bend County locations — same pricing as Houston proper." },
+    { q: "What's the diagnostic fee for Sugar Land customers?", a: "$120, applied toward the work if the repair is performed. No surcharge for Fort Bend County locations — same pricing as Houston proper." },
     { q: "Do you cover the broader Fort Bend County area?", a: "Yes. In addition to Sugar Land, we service Missouri City, Stafford, Sienna Plantation, and other Fort Bend County communities." },
     { q: "What Sub-Zero models are most common in Sugar Land?", a: "We see a lot of Sub-Zero PRO 48 and Classic 36 built-ins in Sugar Land's custom homes, along with undercounter wine units and integrated columns." },
     { q: "Do you serve New Territory in Sugar Land?", a: "Yes. New Territory is part of our regular Sugar Land service area. Same pricing, same same-day availability as First Colony or Telfair." },

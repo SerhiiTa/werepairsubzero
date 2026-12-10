@@ -5,7 +5,7 @@ import { CheckCircle } from "lucide-react";
 const checkmarks = [
   "Specialists in Sub-Zero only",
   "20+ years in industrial automation & electronics",
-  "$120 diagnostic, waived with repair",
+  "$120 diagnostic, applied toward the work",
   "Upfront pricing, no hidden fees",
   "Satisfaction guaranteed",
 ];
