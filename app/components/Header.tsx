@@ -99,11 +99,11 @@ export default function Header() {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="md:hidden border-t border-slate-100 bg-white overflow-hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="md:hidden border-t border-slate-100 bg-white max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain"
           >
             <nav className="flex flex-col px-4 py-4 gap-4 text-sm font-medium">
               {links.map((l) => (
