@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Menu, X, ChevronDown, MapPin } from "lucide-react";
+import { AREA_GROUPS } from "../lib/areas";
 
 const links = [
   { href: "/#home", label: "Home" },
@@ -10,14 +11,6 @@ const links = [
   { href: "/#contact", label: "Contact" },
 ];
 
-const serviceAreaLinks = [
-  { href: "/houston/", label: "Houston" },
-  { href: "/katy/", label: "Katy" },
-  { href: "/sugar-land/", label: "Sugar Land" },
-  { href: "/the-woodlands/", label: "The Woodlands" },
-  { href: "/bellaire/", label: "Bellaire" },
-  { href: "/memorial/", label: "Memorial" },
-];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -50,24 +43,31 @@ export default function Header() {
             </button>
             <AnimatePresence>
               {areasOpen && (
+                <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50">
                 <motion.div
                   initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute top-full left-0 mt-2 bg-white rounded-xl shadow-lg border border-slate-100 py-2 min-w-[180px] z-50"
+                  className="bg-white rounded-xl shadow-lg border border-slate-100 p-4 w-[370px] lg:w-[640px] max-w-[94vw] grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4"
                 >
-                  {serviceAreaLinks.map((l) => (
-                    <a
-                      key={l.href}
-                      href={l.href}
-                      className="flex items-center gap-2 px-4 py-2 text-sm text-[#1E293B] hover:text-[#1D4ED8] hover:bg-slate-50 transition-colors"
-                    >
-                      <MapPin size={12} className="text-[#1D4ED8]" />
-                      {l.label}
-                    </a>
+                  {AREA_GROUPS.map((g) => (
+                    <div key={g.title}>
+                      <p className="text-xs font-bold uppercase tracking-wide text-slate-400 mb-2">{g.title}</p>
+                      {g.links.map((l) => (
+                        <a
+                          key={l.href}
+                          href={l.href}
+                          className="flex items-center gap-2 py-1.5 text-sm text-[#1E293B] hover:text-[#1D4ED8] transition-colors"
+                        >
+                          <MapPin size={12} className="text-[#1D4ED8] shrink-0" />
+                          {l.label}
+                        </a>
+                      ))}
+                    </div>
                   ))}
                 </motion.div>
+                </div>
               )}
             </AnimatePresence>
           </div>
@@ -127,17 +127,22 @@ export default function Header() {
                   <ChevronDown size={13} className={`transition-transform duration-200 ml-1 ${areasOpen ? "rotate-180" : ""}`} />
                 </button>
                 {areasOpen && (
-                  <div className="mt-2 ml-2 flex flex-col gap-2">
-                    {serviceAreaLinks.map((l) => (
-                      <a
-                        key={l.href}
-                        href={l.href}
-                        className="flex items-center gap-2 text-slate-600 hover:text-[#1D4ED8] transition-colors"
-                        onClick={() => setOpen(false)}
-                      >
-                        <MapPin size={12} className="text-[#1D4ED8]" />
-                        {l.label}
-                      </a>
+                  <div className="mt-2 ml-2 flex flex-col gap-4">
+                    {AREA_GROUPS.map((g) => (
+                      <div key={g.title} className="flex flex-col gap-2">
+                        <p className="text-xs font-bold uppercase tracking-wide text-slate-400">{g.title}</p>
+                        {g.links.map((l) => (
+                          <a
+                            key={l.href}
+                            href={l.href}
+                            className="flex items-center gap-2 text-slate-600 hover:text-[#1D4ED8] transition-colors"
+                            onClick={() => setOpen(false)}
+                          >
+                            <MapPin size={12} className="text-[#1D4ED8]" />
+                            {l.label}
+                          </a>
+                        ))}
+                      </div>
                     ))}
                   </div>
                 )}

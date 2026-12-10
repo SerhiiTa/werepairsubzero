@@ -1,5 +1,6 @@
 "use client";
 import { motion, useReducedMotion } from "framer-motion";
+import { AREA_GROUPS } from "../lib/areas";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { AGENT_API_URL } from "../lib/seo";
 
@@ -13,27 +14,6 @@ const quickLinks = [
   { href: "/book/", label: "Book Online" },
 ];
 
-const serviceAreas = [
-  { href: "/houston/", label: "Houston" },
-  { href: "/katy/", label: "Katy" },
-  { href: "/sugar-land/", label: "Sugar Land" },
-  { href: "/the-woodlands/", label: "The Woodlands" },
-  { href: "/bellaire/", label: "Bellaire" },
-  { href: "/memorial/", label: "Memorial" },
-  { href: "/river-oaks/", label: "River Oaks" },
-  { href: "/montrose/", label: "Montrose" },
-  { href: "/heights/", label: "Heights" },
-  { href: "/west-university/", label: "West U and Rice" },
-  { href: "/galleria/", label: "Galleria" },
-  { href: "/midtown/", label: "Midtown" },
-  { href: "/energy-corridor/", label: "Energy Corridor" },
-  { href: "/tanglewood/", label: "Tanglewood" },
-  { href: "/montgomery-county/", label: "Montgomery County" },
-  { href: "/conroe/", label: "Conroe" },
-  { href: "/magnolia/", label: "Magnolia" },
-  { href: "/montgomery/", label: "Montgomery" },
-  { href: "/spring/", label: "Spring" },
-];
 
 export default function Footer() {
   const shouldReduce = useReducedMotion();
@@ -76,15 +56,20 @@ export default function Footer() {
           {/* Service Areas */}
           <div>
             <p className="font-bold text-white mb-4">Service Areas</p>
-            <ul className="space-y-2">
-              {serviceAreas.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className="text-slate-400 hover:text-white text-sm transition-colors">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            {AREA_GROUPS.map((g) => (
+              <div key={g.title} className="mb-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">{g.title}</p>
+                <ul className="space-y-1.5">
+                  {g.links.map((l) => (
+                    <li key={l.href}>
+                      <a href={l.href} className="text-slate-400 hover:text-white text-sm transition-colors">
+                        {l.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
 
           {/* Contact */}
