@@ -1,7 +1,7 @@
 import { pageMetadata, cityServiceSchemaZips } from "../lib/seo";
 import CityPageClient from "../components/CityPageClient";
 import type { CityData } from "../components/CityPageClient";
-import { OLDER_MODELS } from "../lib/north";
+import { pickModels } from "../lib/north";
 import { CENTRAL_AREAS } from "../lib/central";
 
 export const metadata = pageMetadata(
@@ -37,14 +37,15 @@ const data: CityData = {
   },
   areasHeading: "ZIP Codes We Serve in Galleria and Uptown",
   areas: CENTRAL_AREAS.filter((a) => a.name === "Galleria and Uptown").map(({ href, ...rest }) => { void href; return rest; }),
-  models: OLDER_MODELS,
+  models: pickModels(["736TFI", "700TF", "680", "501F"]),
+  modelsIntro: "Models we repair in the Galleria and Uptown area include the 700 Series 736TFI and 700TF, the 600 Series 680, and the 500 Series 501F.",
   faqs: [
     { q: "Which ZIP codes do you serve in the Galleria and Uptown area?", a: "77056 and 77057. Part of Greater Uptown also falls in 77024, which is covered on the [Memorial page](/memorial/)." },
-    { q: "What is the diagnostic fee in the Galleria area?", a: "$120, applied toward the work if the repair proceeds. The price is the same everywhere in our service area, with no travel fee." },
-    { q: "Can you repair a Sub-Zero 736TC or other 700 Series unit?", a: "Yes. The 700 Series was made from 1994 to 2015 and the 736TC from 2004 to 2014, according to Sub-Zero's model timelines. See our [736TC repair case](/repairs/sub-zero-sealed-systems-cross-connected-cypress-77429/) for a real sealed-system job on these units." },
-    { q: "How do I find my model number?", a: "On the serial tag. On 500 and 600 Series combination units it is inside the refrigerator door near the top hinge. On 700 Series units it is inside the cabinet to the left of the upper drawer." },
-    { q: "How long is the repair warranty?", a: "90 days on labor and 1 year on parts." },
-    { q: "Do you also cover River Oaks, Memorial and Bellaire?", a: "Yes. See the [Houston hub](/houston/) for every central district and its ZIP codes." },
+    { q: "What is the diagnostic fee in the Galleria area?", a: "$120 in the Galleria area, applied toward the work if the repair proceeds. There is no travel fee." },
+    { q: "Do you repair a 736TFI?", a: "Yes. The 736TFI was made from 2009 to 2013. We diagnose first and quote before starting." },
+    { q: "What is a 680?", a: "A 600 Series side-by-side with ice and water dispensing, 15.6 cu ft of refrigerator and 8.2 cu ft of freezer, made from 1996 to 2004." },
+    { q: "Where is the serial tag on my 700 Series?", a: "Inside the cabinet to the left of the upper drawer. The model number printed there tells you which unit you have." },
+    { q: "Do you also cover River Oaks and Tanglewood?", a: "Yes. See the [River Oaks](/river-oaks/) and [Tanglewood](/tanglewood/) pages, or the [Houston hub](/houston/)." },
   ],
   nearbyLinks: [
     { label: "Houston hub", href: "/houston/" },

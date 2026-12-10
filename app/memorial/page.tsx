@@ -1,7 +1,7 @@
 import { pageMetadata, cityServiceSchemaZips } from "../lib/seo";
 import CityPageClient from "../components/CityPageClient";
 import type { CityData } from "../components/CityPageClient";
-import { OLDER_MODELS } from "../lib/north";
+import { pickModels } from "../lib/north";
 import { CENTRAL_AREAS } from "../lib/central";
 
 export const metadata = pageMetadata(
@@ -34,7 +34,8 @@ const data: CityData = {
   },
   areasHeading: "ZIP Codes We Serve in Memorial",
   areas: CENTRAL_AREAS.filter((a) => a.name === "Memorial").map(({ href, ...rest }) => { void href; return rest; }),
-  models: OLDER_MODELS,
+  models: pickModels(["700TC", "695", "501F", "632"]),
+  modelsIntro: "Models we repair in Memorial include the 700 Series 700TC, the 600 Series 695 and 632, and the 500 Series 501F.",
   faqs: [
     { q: "Do you serve all six Memorial Villages?", a: "Yes — Hunters Creek, Piney Point, Bunker Hill, Spring Valley, Hedwig Village, and Hilshire Village are all within our service area. We work in these communities every week." },
     { q: "What about Hunters Creek Village?", a: "Yes. Hunters Creek is one of the most active areas for Sub-Zero repair in our network. Many homes there feature built-in Sub-Zero refrigeration." },

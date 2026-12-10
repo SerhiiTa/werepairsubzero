@@ -1,7 +1,7 @@
 import { pageMetadata, cityServiceSchemaZips } from "../lib/seo";
 import CityPageClient from "../components/CityPageClient";
 import type { CityData } from "../components/CityPageClient";
-import { OLDER_MODELS, NORTH_AREAS } from "../lib/north";
+import { pickModels, NORTH_AREAS } from "../lib/north";
 
 export const metadata = pageMetadata(
   "/magnolia/",
@@ -36,14 +36,15 @@ const data: CityData = {
   },
   areasHeading: "ZIP Codes We Serve in Magnolia",
   areas: NORTH_AREAS.filter((a) => a.name === "Magnolia").map(({ href, ...rest }) => { void href; return rest; }),
-  models: OLDER_MODELS,
+  models: pickModels(["561", "685", "700TC", "501R"]),
+  modelsIntro: "Models we repair in Magnolia include the 500 Series 561 and 501R, the 600 Series 685, and the 700 Series 700TC.",
   faqs: [
     { q: "What ZIP codes do you serve in Magnolia?", a: "77354 and 77355." },
-    { q: "Is there a travel charge for Magnolia?", a: "No. $120, applied toward the work if the repair proceeds. The price is the same everywhere in our service area, with no travel fee." },
-    { q: "My Sub-Zero is a 600 Series. Is it worth repairing?", a: "It depends on the fault. Sub-Zero made the 600 Series from 1996 to 2009, according to its own model timeline. The technician diagnoses the unit first and quotes the repair before any work starts, so you can compare that cost with replacing the unit." },
-    { q: "Which older Sub-Zero models do you service?", a: "500 Series (501R, 501F, 511, 532, 542, 550, 561, 590), 600 Series (601R, 601F, 611, 632, 642, 650, 680, 685, 690, 695) and 700 Series (700BR, 700BF, 700BC, 700TR, 700TF, 700TC, 736TR, 736TFI, 736TC), plus newer built-in models." },
+    { q: "Is there a travel charge for Magnolia?", a: "$120 in Magnolia, applied toward the work if the repair proceeds. There is no travel fee." },
+    { q: "My 685 is from the mid-2000s. Is it worth repairing?", a: "It depends on the fault. The 685 was made from 2004 to 2008. The technician diagnoses it first and quotes the repair before any work starts." },
+    { q: "What is a 700TC?", a: "A 700 Series unit, made from 1994 to 2015, according to Sub-Zero's model timeline." },
     { q: "What warranty comes with the repair?", a: "90 days on labor and 1 year on parts." },
-    { q: "Do you also serve The Woodlands, Conroe and Montgomery?", a: "Yes. See the [Montgomery County hub](/montgomery-county/) for every city and ZIP code we cover north of Houston." },
+    { q: "Do you also serve The Woodlands, Conroe and Montgomery?", a: "Yes. See the [Montgomery County hub](/montgomery-county/)." },
   ],
   nearbyLinks: [
     { label: "Montgomery County hub", href: "/montgomery-county/" },

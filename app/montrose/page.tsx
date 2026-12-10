@@ -1,7 +1,7 @@
 import { pageMetadata, cityServiceSchemaZips } from "../lib/seo";
 import CityPageClient from "../components/CityPageClient";
 import type { CityData } from "../components/CityPageClient";
-import { OLDER_MODELS } from "../lib/north";
+import { pickModels } from "../lib/north";
 import { CENTRAL_AREAS } from "../lib/central";
 
 export const metadata = pageMetadata(
@@ -37,14 +37,15 @@ const data: CityData = {
   },
   areasHeading: "ZIP Codes We Serve in Montrose",
   areas: CENTRAL_AREAS.filter((a) => a.name === "Montrose").map(({ href, ...rest }) => { void href; return rest; }),
-  models: OLDER_MODELS,
+  models: pickModels(["642", "542", "685", "736TR"]),
+  modelsIntro: "Models we repair in Montrose include the 600 Series 642 and 685, the 500 Series 542, and the 700 Series 736TR.",
   faqs: [
     { q: "Which ZIP codes do you serve in Montrose?", a: "Mostly 77006. A part of Montrose is in 77019, which is also covered; see the [River Oaks page](/river-oaks/)." },
-    { q: "Does the diagnostic cost more in Montrose?", a: "$120, applied toward the work if the repair proceeds. The price is the same everywhere in our service area, with no travel fee." },
-    { q: "Can you repair an older 500 Series Sub-Zero?", a: "Yes, case by case. Sub-Zero made the 500 Series from 1987 to 2003, according to its model timeline. The technician diagnoses it first, and you approve the repair cost before work begins." },
-    { q: "What are common reasons a Sub-Zero stops cooling?", a: "The cause can be a fan, a defrost problem, a control, or the sealed system. That is why the diagnostic comes first: it tells us which one it is before anyone quotes a repair." },
-    { q: "Where is the model number on my unit?", a: "On the serial tag: inside the refrigerator door near the top hinge on 500 and 600 Series combination units, and inside the cabinet to the left of the upper drawer on 700 Series units." },
-    { q: "Do you also cover the Heights, Midtown and the Museum District?", a: "Yes. See the [Houston hub](/houston/) for every central district and its ZIP codes." },
+    { q: "Does the diagnostic cost more in Montrose?", a: "$120 in Montrose, applied toward the work if the repair proceeds. There is no travel fee." },
+    { q: "What is the difference between a 642 and a 685?", a: "Both are 600 Series units. The 642 was made from 1996 to 2008 with 16.2 cu ft of refrigerator space. The 685 was made from 2004 to 2008 with 15.6 cu ft." },
+    { q: "Does the 542 have a lot of freezer space?", a: "It has 9.2 cu ft of freezer next to 16 cu ft of refrigerator, according to Sub-Zero's capacity chart. It was made from 1987 to 1996." },
+    { q: "What should I know about a 736TR?", a: "It is a 700 Series 736 Designer model made from 2006 to 2013. We repair it after a diagnostic and quote before starting." },
+    { q: "Do you also cover the Heights and Midtown?", a: "Yes. See the [Heights](/heights/) and [Midtown](/midtown/) pages, or the [Houston hub](/houston/)." },
   ],
   nearbyLinks: [
     { label: "Houston hub", href: "/houston/" },

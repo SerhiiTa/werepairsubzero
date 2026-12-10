@@ -1,7 +1,7 @@
 import { pageMetadata, cityServiceSchemaZips } from "../lib/seo";
 import CityPageClient from "../components/CityPageClient";
 import type { CityData } from "../components/CityPageClient";
-import { OLDER_MODELS } from "../lib/north";
+import { pickModels } from "../lib/north";
 import { CENTRAL_AREAS } from "../lib/central";
 
 export const metadata = pageMetadata(
@@ -37,14 +37,15 @@ const data: CityData = {
   },
   areasHeading: "ZIP Codes We Serve in Tanglewood",
   areas: CENTRAL_AREAS.filter((a) => a.name === "Tanglewood").map(({ href, ...rest }) => { void href; return rest; }),
-  models: OLDER_MODELS,
+  models: pickModels(["736TC", "690", "511", "700TF"]),
+  modelsIntro: "Models we repair in Tanglewood include the 700 Series 736TC and 700TF, the 600 Series 690, and the 500 Series 511.",
   faqs: [
     { q: "Which ZIP codes do you serve in Tanglewood?", a: "77027 and 77056. These ZIP codes are shared with the [River Oaks area](/river-oaks/) and the [Galleria](/galleria/)." },
-    { q: "What does a diagnostic cost in Tanglewood?", a: "$120, applied toward the work if the repair proceeds. The price is the same everywhere in our service area, with no travel fee." },
-    { q: "Can you repair a 700 Series or 736TC unit?", a: "Yes. The 700 Series was made from 1994 to 2015 and the 736TC from 2004 to 2014, according to Sub-Zero's model timelines. Our [736TC case](/repairs/sub-zero-sealed-systems-cross-connected-cypress-77429/) shows a real sealed-system repair on a pair of these." },
-    { q: "What if only the freezer section stops cooling?", a: "It can be a fan, a defrost problem, a control, or the sealed system. The technician diagnoses it first and quotes the repair before starting." },
-    { q: "What warranty comes with the repair?", a: "90 days on labor and 1 year on parts." },
-    { q: "Do you also serve Memorial and River Oaks?", a: "Yes. See the [Houston hub](/houston/) for every central district and its ZIP codes." },
+    { q: "What does a diagnostic cost in Tanglewood?", a: "$120 in Tanglewood, applied toward the work if the repair proceeds. There is no travel fee." },
+    { q: "My 736TC has two compressors per unit. Is that normal?", a: "The 736TC has separate sealed systems for the refrigerator and the freezer, so yes. Our [736TC case](/repairs/sub-zero-sealed-systems-cross-connected-cypress-77429/) shows a real repair on a pair of them." },
+    { q: "How old is a 690?", a: "The 690 was made from 1996 to 2004, according to Sub-Zero's model timeline." },
+    { q: "What if only the freezer stops cooling?", a: "It can be a fan, a defrost problem, a control, or the sealed system. The diagnostic finds which, and the technician quotes before starting." },
+    { q: "Do you also serve Memorial and River Oaks?", a: "Yes. See the [Memorial](/memorial/) and [River Oaks](/river-oaks/) pages, or the [Houston hub](/houston/)." },
   ],
   nearbyLinks: [
     { label: "Houston hub", href: "/houston/" },

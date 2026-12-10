@@ -1,7 +1,7 @@
 import { pageMetadata, cityServiceSchemaZips } from "../lib/seo";
 import CityPageClient from "../components/CityPageClient";
 import type { CityData } from "../components/CityPageClient";
-import { OLDER_MODELS, NORTH_AREAS } from "../lib/north";
+import { pickModels, NORTH_AREAS } from "../lib/north";
 
 export const metadata = pageMetadata(
   "/conroe/",
@@ -36,14 +36,15 @@ const data: CityData = {
   },
   areasHeading: "ZIP Codes We Serve in Conroe",
   areas: NORTH_AREAS.filter((a) => a.name === "Conroe").map(({ href, ...rest }) => { void href; return rest; }),
-  models: OLDER_MODELS,
+  models: pickModels(["532", "601R", "736TC"]),
+  modelsIntro: "Models we repair in Conroe include the 500 Series 532, the 600 Series 601R, and the 700 Series 736TC.",
   faqs: [
-    { q: "Which Conroe ZIP codes do you serve?", a: "77301, 77302, 77303, 77304, 77305 and 77306. The Woodlands ZIP codes 77384 and 77385 are also in our service area; see the Woodlands page." },
-    { q: "Do you charge extra to come to Conroe?", a: "No. $120, applied toward the work if the repair proceeds. The price is the same everywhere in our service area, with no travel fee." },
-    { q: "Can you repair an older Sub-Zero 500 or 600 Series in Conroe?", a: "Yes. The 500 Series (models such as 532, 550 and 561) was made from 1987 to 2003, and the 600 Series (601R, 611, 632, 650, 685, 690 and others) from 1996 to 2009, according to Sub-Zero's model timelines. We repair them when parts and a sound sealed system make the repair worthwhile, and the technician tells you the cost before starting." },
-    { q: "What does a 700 Series or 736TC repair involve?", a: "The 736TC is an integrated over-and-under model with separate sealed systems for the refrigerator and the freezer. Read our [real 736TC repair case](/repairs/sub-zero-sealed-systems-cross-connected-cypress-77429/) to see what that looks like on a real job." },
-    { q: "How soon can a technician come to Conroe?", a: "Call (346) 413-8813, Monday to Saturday, 8:00 AM to 6:00 PM, and we will tell you the earliest visit available for your ZIP. A booking request is confirmed only after staff call you." },
-    { q: "Do you also serve nearby Magnolia, Montgomery and The Woodlands?", a: "Yes. See the [Montgomery County hub](/montgomery-county/) for all cities and ZIP codes north of Houston." },
+    { q: "Which Conroe ZIP codes do you serve?", a: "77301, 77302, 77303, 77304, 77305 and 77306." },
+    { q: "Do you charge extra to come to Conroe?", a: "$120 in Conroe, applied toward the work if the repair proceeds. There is no travel fee." },
+    { q: "What is a 532?", a: "A 500 Series side-by-side with 18.8 cu ft of refrigerator and 11.2 cu ft of freezer, made from 1987 to 1996." },
+    { q: "What does a 736TC repair involve?", a: "The 736TC, made from 2004 to 2014, has separate sealed systems for the refrigerator and the freezer. Read our [real 736TC repair case](/repairs/sub-zero-sealed-systems-cross-connected-cypress-77429/)." },
+    { q: "How soon can a technician come to Conroe?", a: "Call (346) 413-8813, Monday to Saturday, 8:00 AM to 6:00 PM, and we tell you the earliest visit for your ZIP. A request is confirmed only after staff call you." },
+    { q: "Do you also serve Magnolia, Montgomery and The Woodlands?", a: "Yes. See the [Montgomery County hub](/montgomery-county/)." },
   ],
   nearbyLinks: [
     { label: "Montgomery County hub", href: "/montgomery-county/" },

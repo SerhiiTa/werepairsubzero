@@ -16,3 +16,41 @@ export const NORTH_AREAS = [
   { name: "Spring", zips: "77373 to 77379", href: "/spring/" },
   { name: "The Woodlands", zips: "77380 to 77389", href: "/the-woodlands/" },
 ];
+
+// Per-model facts. Years come from Sub-Zero's model timelines; capacities (cu ft) from
+// Sub-Zero's 500 and 600 Series storage capacity pages. Add a model only after checking both.
+const MODEL_DB: Record<string, { series: string; years: string; note?: string }> = {
+  "501R": { series: "500 Series", years: "1987 to 1996", note: "refrigerator only, 20 cu ft" },
+  "501F": { series: "500 Series", years: "1987 to 1996", note: "freezer only, 19.2 cu ft" },
+  "511": { series: "500 Series", years: "1987 to 1996", note: "refrigerator 12.7 cu ft, freezer 5.2 cu ft" },
+  "532": { series: "500 Series", years: "1987 to 1996", note: "refrigerator 18.8 cu ft, freezer 11.2 cu ft" },
+  "542": { series: "500 Series", years: "1987 to 1996", note: "refrigerator 16 cu ft, freezer 9.2 cu ft" },
+  "550": { series: "500 Series", years: "1987 to 1996", note: "refrigerator 15.7 cu ft, freezer 6.4 cu ft" },
+  "561": { series: "500 Series", years: "1987 to 2003", note: "refrigerator 12.5 cu ft, freezer 8.9 cu ft" },
+  "590": { series: "500 Series", years: "1987 to 1996", note: "refrigerator 18.2 cu ft, freezer 11.2 cu ft" },
+  "601R": { series: "600 Series", years: "1996 to 2009", note: "refrigerator only, 19.9 cu ft" },
+  "611": { series: "600 Series", years: "1996 to 2008", note: "refrigerator 12.7 cu ft, freezer 3.9 cu ft" },
+  "632": { series: "600 Series", years: "1996 to 2008", note: "refrigerator 18.9 cu ft, freezer 9.8 cu ft" },
+  "642": { series: "600 Series", years: "1996 to 2008", note: "refrigerator 16.2 cu ft, freezer 8.2 cu ft" },
+  "680": { series: "600 Series", years: "1996 to 2004", note: "refrigerator 15.6 cu ft, freezer 8.2 cu ft" },
+  "685": { series: "600 Series", years: "2004 to 2008", note: "refrigerator 15.6 cu ft, freezer 8.2 cu ft" },
+  "690": { series: "600 Series", years: "1996 to 2004", note: "refrigerator 18.2 cu ft, freezer 9.8 cu ft" },
+  "695": { series: "600 Series", years: "2004 to 2008", note: "refrigerator 18.2 cu ft, freezer 9.8 cu ft" },
+  "700BR": { series: "700 Series", years: "1994 to 2013" },
+  "700BF": { series: "700 Series", years: "1994 to 2013" },
+  "700BC": { series: "700 Series", years: "2004 to 2013" },
+  "700TR": { series: "700 Series", years: "1994 to 2013" },
+  "700TF": { series: "700 Series", years: "1994 to 2013" },
+  "700TC": { series: "700 Series", years: "1994 to 2015" },
+  "736TR": { series: "700 Series", years: "2006 to 2013" },
+  "736TFI": { series: "700 Series", years: "2009 to 2013" },
+  "736TC": { series: "700 Series", years: "2004 to 2014" },
+};
+
+export function pickModels(ids: string[]) {
+  return ids.map((id) => {
+    const m = MODEL_DB[id];
+    if (!m) throw new Error(`Unknown model ${id}`);
+    return { series: m.series, models: m.note ? `${id} (${m.note})` : id, years: m.years };
+  });
+}

@@ -1,7 +1,7 @@
 import { pageMetadata, cityServiceSchemaZips } from "../lib/seo";
 import CityPageClient from "../components/CityPageClient";
 import type { CityData } from "../components/CityPageClient";
-import { OLDER_MODELS, NORTH_AREAS } from "../lib/north";
+import { pickModels, NORTH_AREAS } from "../lib/north";
 
 export const metadata = pageMetadata(
   "/montgomery/",
@@ -36,14 +36,15 @@ const data: CityData = {
   },
   areasHeading: "ZIP Codes We Serve in Montgomery",
   areas: NORTH_AREAS.filter((a) => a.name === "Montgomery").map(({ href, ...rest }) => { void href; return rest; }),
-  models: OLDER_MODELS,
+  models: pickModels(["511", "690", "700BF"]),
+  modelsIntro: "Models we repair in Montgomery include the 500 Series 511, the 600 Series 690, and the 700 Series 700BF.",
   faqs: [
     { q: "Which Montgomery ZIP codes are in your service area?", a: "77316 and 77356." },
-    { q: "Do you charge more for Montgomery than for Houston?", a: "No. $120, applied toward the work if the repair proceeds. The price is the same everywhere in our service area, with no travel fee." },
-    { q: "My Sub-Zero is a 500 Series. Can it still be repaired?", a: "Sub-Zero built the 500 Series from 1987 to 2003, according to its own model timeline. We repair them case by case: the technician diagnoses the unit first, and you approve the repair cost before work begins." },
-    { q: "What if I do not know my model number?", a: "Look at the serial tag. On 500 and 600 Series combination units it is inside the refrigerator door near the top hinge, and on 700 Series units it is inside the cabinet to the left of the upper drawer. You can also describe the unit when you call and we will help." },
+    { q: "Do you charge more for Montgomery than for Houston?", a: "$120 in Montgomery, applied toward the work if the repair proceeds. There is no travel fee." },
+    { q: "Can a 511 still be repaired?", a: "Yes, case by case. The 511 was made from 1987 to 1996. The technician diagnoses it first and you approve the repair cost before work begins." },
+    { q: "What if I do not know my model number?", a: "Look at the serial tag, or describe the unit when you call and we will help you identify it." },
     { q: "Which days and hours do you work?", a: "Monday to Saturday, 8:00 AM to 6:00 PM. Call (346) 413-8813 or use the booking form." },
-    { q: "Do you also serve Conroe, Magnolia and The Woodlands?", a: "Yes. See the [Montgomery County hub](/montgomery-county/) for every city and ZIP code we cover north of Houston." },
+    { q: "Do you also serve Conroe, Magnolia and The Woodlands?", a: "Yes. See the [Montgomery County hub](/montgomery-county/)." },
   ],
   nearbyLinks: [
     { label: "Montgomery County hub", href: "/montgomery-county/" },

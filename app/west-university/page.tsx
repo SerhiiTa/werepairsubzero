@@ -1,7 +1,7 @@
 import { pageMetadata, cityServiceSchemaZips } from "../lib/seo";
 import CityPageClient from "../components/CityPageClient";
 import type { CityData } from "../components/CityPageClient";
-import { OLDER_MODELS } from "../lib/north";
+import { pickModels } from "../lib/north";
 import { CENTRAL_AREAS } from "../lib/central";
 
 export const metadata = pageMetadata(
@@ -37,14 +37,15 @@ const data: CityData = {
   },
   areasHeading: "ZIP Codes We Serve in West University and Rice",
   areas: CENTRAL_AREAS.filter((a) => a.name === "West University and Rice").map(({ href, ...rest }) => { void href; return rest; }),
-  models: OLDER_MODELS,
+  models: pickModels(["550", "532", "611", "700BC"]),
+  modelsIntro: "Models we repair around West U and Rice include the 500 Series 550 and 532, the 600 Series 611, and the 700 Series 700BC.",
   faqs: [
     { q: "What ZIP code do you serve in West U and Rice?", a: "77005. Bellaire, next door, is ZIP 77401 and has its own [page](/bellaire/)." },
-    { q: "What does a diagnostic cost in West University?", a: "$120, applied toward the work if the repair proceeds. The price is the same everywhere in our service area, with no travel fee." },
-    { q: "My Sub-Zero is a 500 Series. Can it still be repaired?", a: "Sub-Zero made the 500 Series from 1987 to 2003, according to its model timeline. We repair these units case by case: the technician diagnoses it first, and you approve the cost before work begins." },
-    { q: "Which older models do you work on?", a: "500 Series (501R, 501F, 511, 532, 542, 550, 561, 590), 600 Series (601R, 601F, 611, 632, 642, 650, 680, 685, 690, 695) and 700 Series (700BR, 700BF, 700BC, 700TR, 700TF, 700TC, 736TR, 736TFI, 736TC), plus newer built-in models." },
-    { q: "How long is the repair warranty?", a: "90 days on labor and 1 year on parts." },
-    { q: "Do you also cover the Museum District, Montrose and River Oaks?", a: "Yes. See the [Houston hub](/houston/) for every central district and its ZIP codes." },
+    { q: "What does a diagnostic cost in West University?", a: "$120 in West University, applied toward the work if the repair proceeds. There is no travel fee." },
+    { q: "Is there a safety notice for the 550?", a: "In 1994 the U.S. Consumer Product Safety Commission announced that Sub-Zero would inspect model 550 and 501 units installed between June 1989 and December 1992 because they could tip over. If you have one of those, contact Sub-Zero about it." },
+    { q: "What is the difference between a 532 and a 550?", a: "The 532 is a side-by-side with 18.8 cu ft of refrigerator and 11.2 cu ft of freezer space. The 550 is a bottom-freezer unit with 15.7 and 6.4 cu ft. Both are 500 Series units made from 1987 to 1996." },
+    { q: "Can a 611 freezer drawer be repaired?", a: "Yes. The 611 is an over-and-under with a full-extension freezer drawer, made from 1996 to 2008. We diagnose first and quote before starting." },
+    { q: "Do you also cover Midtown and the Museum District?", a: "Yes. See the [Midtown page](/midtown/) or the [Houston hub](/houston/)." },
   ],
   nearbyLinks: [
     { label: "Houston hub", href: "/houston/" },

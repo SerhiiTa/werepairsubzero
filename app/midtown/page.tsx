@@ -1,7 +1,7 @@
 import { pageMetadata, cityServiceSchemaZips } from "../lib/seo";
 import CityPageClient from "../components/CityPageClient";
 import type { CityData } from "../components/CityPageClient";
-import { OLDER_MODELS } from "../lib/north";
+import { pickModels } from "../lib/north";
 import { CENTRAL_AREAS } from "../lib/central";
 
 export const metadata = pageMetadata(
@@ -37,14 +37,15 @@ const data: CityData = {
   },
   areasHeading: "ZIP Codes We Serve in Midtown and Museum District",
   areas: CENTRAL_AREAS.filter((a) => a.name === "Museum District and Midtown").map(({ href, ...rest }) => { void href; return rest; }),
-  models: OLDER_MODELS,
+  models: pickModels(["590", "690", "700BF", "501R"]),
+  modelsIntro: "Models we repair in Midtown and the Museum District include the 500 Series 590 and 501R, the 600 Series 690, and the 700 Series 700BF.",
   faqs: [
     { q: "Which ZIP codes do you serve in Midtown and the Museum District?", a: "77002 and 77004. Part of Midtown also falls in 77006; see the [Montrose page](/montrose/)." },
-    { q: "What does the diagnostic cost in Midtown?", a: "$120, applied toward the work if the repair proceeds. The price is the same everywhere in our service area, with no travel fee." },
-    { q: "Do you repair Sub-Zero units in condos and townhomes?", a: "Yes. We repair the unit itself, whatever the building. When you book, tell us the floor and any delivery or parking rules in your building so the technician can plan the visit." },
-    { q: "Which older Sub-Zero models do you service?", a: "500 Series (501R, 501F, 511, 532, 542, 550, 561, 590), 600 Series (601R, 601F, 611, 632, 642, 650, 680, 685, 690, 695) and 700 Series (700BR, 700BF, 700BC, 700TR, 700TF, 700TC, 736TR, 736TFI, 736TC), plus newer built-in models." },
-    { q: "What is the warranty on a repair?", a: "90 days on labor and 1 year on parts." },
-    { q: "Do you also cover Montrose, the Heights and West University?", a: "Yes. See the [Houston hub](/houston/) for every central district and its ZIP codes." },
+    { q: "What does the diagnostic cost in Midtown?", a: "$120 in Midtown, applied toward the work if the repair proceeds. There is no travel fee." },
+    { q: "Do you repair Sub-Zero units in condos and townhomes?", a: "Yes. When you book, tell us the floor and any delivery or parking rules in your building so the technician can plan the visit." },
+    { q: "What is a 690?", a: "A 600 Series side-by-side with ice and water dispensing, 18.2 cu ft of refrigerator and 9.8 cu ft of freezer, made from 1996 to 2004." },
+    { q: "What is a 501R?", a: "A 500 Series refrigerator-only unit with 20 cu ft of storage, made from 1987 to 1996." },
+    { q: "Do you also cover Montrose and the Heights?", a: "Yes. See the [Montrose](/montrose/) and [Heights](/heights/) pages, or the [Houston hub](/houston/)." },
   ],
   nearbyLinks: [
     { label: "Houston hub", href: "/houston/" },

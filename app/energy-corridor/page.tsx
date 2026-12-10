@@ -1,7 +1,7 @@
 import { pageMetadata, cityServiceSchemaZips } from "../lib/seo";
 import CityPageClient from "../components/CityPageClient";
 import type { CityData } from "../components/CityPageClient";
-import { OLDER_MODELS } from "../lib/north";
+import { pickModels } from "../lib/north";
 import { CENTRAL_AREAS } from "../lib/central";
 
 export const metadata = pageMetadata(
@@ -37,14 +37,15 @@ const data: CityData = {
   },
   areasHeading: "ZIP Codes We Serve in Energy Corridor",
   areas: CENTRAL_AREAS.filter((a) => a.name === "Energy Corridor").map(({ href, ...rest }) => { void href; return rest; }),
-  models: OLDER_MODELS,
+  models: pickModels(["680", "550", "700BC", "601R"]),
+  modelsIntro: "Models we repair in the Energy Corridor include the 600 Series 680 and 601R, the 500 Series 550, and the 700 Series 700BC.",
   faqs: [
-    { q: "Which ZIP codes do you serve in the Energy Corridor?", a: "77077 and 77079. ZIP code 77079 also covers part of Memorial; see the [Memorial page](/memorial/)." },
-    { q: "What is the diagnostic fee in the Energy Corridor?", a: "$120, applied toward the work if the repair proceeds. The price is the same everywhere in our service area, with no travel fee." },
-    { q: "Which Sub-Zero models do you repair here?", a: "500 Series (501R, 501F, 511, 532, 542, 550, 561, 590), 600 Series (601R, 601F, 611, 632, 642, 650, 680, 685, 690, 695) and 700 Series (700BR, 700BF, 700BC, 700TR, 700TF, 700TC, 736TR, 736TFI, 736TC), plus newer built-in models." },
-    { q: "My Sub-Zero is an older 600 Series. Is it worth repairing?", a: "It depends on the fault. Sub-Zero made the 600 Series from 1996 to 2009, according to its model timeline. The technician diagnoses the unit first and quotes the repair before any work starts, so you can compare that cost with replacing it." },
-    { q: "How do I find my model number?", a: "On the serial tag. On 500 and 600 Series combination units it is inside the refrigerator door near the top hinge. On 700 Series units it is inside the cabinet to the left of the upper drawer." },
-    { q: "Do you also serve Memorial, Katy and the Galleria?", a: "Yes. See the [Houston hub](/houston/) for central districts, and the [Katy page](/katy/) for Katy." },
+    { q: "Which ZIP codes do you serve in the Energy Corridor?", a: "77077 and 77079. ZIP 77079 also covers part of Memorial; see the [Memorial page](/memorial/)." },
+    { q: "What is the diagnostic fee in the Energy Corridor?", a: "$120 in the Energy Corridor, applied toward the work if the repair proceeds. There is no travel fee." },
+    { q: "Is a 680 worth repairing?", a: "It depends on the fault. The 680 was made from 1996 to 2004. The technician diagnoses it first and quotes the repair, so you can compare that with replacing the unit." },
+    { q: "What is a 550?", a: "A 500 Series bottom-freezer built-in with 15.7 cu ft of refrigerator and 6.4 cu ft of freezer space, made from 1987 to 1996." },
+    { q: "What is a 700BC?", a: "A 700 Series unit, made from 2004 to 2013, according to Sub-Zero's model timeline." },
+    { q: "Do you also serve Katy and Memorial?", a: "Yes. See the [Katy page](/katy/), the [Memorial page](/memorial/) and the [Houston hub](/houston/)." },
   ],
   nearbyLinks: [
     { label: "Houston hub", href: "/houston/" },

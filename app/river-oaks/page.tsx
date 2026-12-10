@@ -1,7 +1,7 @@
 import { pageMetadata, cityServiceSchemaZips } from "../lib/seo";
 import CityPageClient from "../components/CityPageClient";
 import type { CityData } from "../components/CityPageClient";
-import { OLDER_MODELS } from "../lib/north";
+import { pickModels } from "../lib/north";
 import { CENTRAL_AREAS } from "../lib/central";
 
 export const metadata = pageMetadata(
@@ -37,14 +37,15 @@ const data: CityData = {
   },
   areasHeading: "ZIP Codes We Serve in River Oaks",
   areas: CENTRAL_AREAS.filter((a) => a.name === "River Oaks").map(({ href, ...rest }) => { void href; return rest; }),
-  models: OLDER_MODELS,
+  models: pickModels(["736TC", "700TC", "695", "561"]),
+  modelsIntro: "Models we repair in River Oaks include the 700 Series 736TC and 700TC, and the older 600 Series 695 and 500 Series 561.",
   faqs: [
-    { q: "Which ZIP codes count as River Oaks?", a: "77019 and 77027. A part of Montrose is also in 77019; see the [Montrose page](/montrose/)." },
-    { q: "What is the diagnostic fee in River Oaks?", a: "$120, applied toward the work if the repair proceeds. The price is the same everywhere in our service area, with no travel fee." },
-    { q: "Can you repair a 700 Series or 736TC integrated unit?", a: "Yes. The 700 Series was made from 1994 to 2015 and the 736TC from 2004 to 2014, according to Sub-Zero's model timelines. The 736TC has separate sealed systems for the refrigerator and the freezer. Our [736TC repair case](/repairs/sub-zero-sealed-systems-cross-connected-cypress-77429/) shows what a sealed-system job on these units looks like." },
-    { q: "What if the refrigerator and the freezer both stop cooling?", a: "The cause is not always the same: it can be a fan, a defrost problem, a control, or the sealed system. The technician diagnoses it first and quotes the repair before any work starts." },
-    { q: "Where is the model number on my Sub-Zero?", a: "On the serial tag. On 500 and 600 Series combination units it is inside the refrigerator door near the top hinge. On 700 Series units it is inside the cabinet to the left of the upper drawer." },
-    { q: "Do you serve nearby Memorial, Montrose and the Galleria?", a: "Yes. See the [Houston hub](/houston/) for central Houston districts and their ZIP codes." },
+    { q: "Which ZIP codes count as River Oaks?", a: "77019 and 77027. Part of Montrose is also in 77019; see the [Montrose page](/montrose/)." },
+    { q: "What does a diagnostic cost in River Oaks?", a: "$120 in River Oaks, applied toward the work if the repair proceeds. There is no travel fee." },
+    { q: "Do you repair integrated 736TC units?", a: "Yes. The 736TC was made from 2004 to 2014 and has separate sealed systems for the refrigerator and the freezer. Our [736TC repair case](/repairs/sub-zero-sealed-systems-cross-connected-cypress-77429/) shows a real sealed-system job on a pair of them." },
+    { q: "My 561 is a side-by-side. Is it still repairable?", a: "Yes, case by case. The 561 was made from 1987 to 2003. The technician diagnoses it first and you approve the cost before work starts." },
+    { q: "What if both the refrigerator and the freezer warm up?", a: "The cause can be a fan, a defrost problem, a control, or the sealed system. The diagnostic finds which one before anyone quotes a repair." },
+    { q: "Do you also work near Tanglewood and the Galleria?", a: "Yes. See the [Tanglewood](/tanglewood/) and [Galleria](/galleria/) pages, or the [Houston hub](/houston/)." },
   ],
   nearbyLinks: [
     { label: "Houston hub", href: "/houston/" },

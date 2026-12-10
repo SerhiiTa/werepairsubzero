@@ -32,6 +32,8 @@ export interface CityData {
   areasHeading?: string;
   /** Older Sub-Zero models, with production years from Sub-Zero's own model timelines. */
   models?: { series: string; models: string; years: string }[];
+  /** First sentence of the models section, specific to the page. */
+  modelsIntro?: string;
 }
 
 // ── static data ───────────────────────────────────────────────────────────────
@@ -249,9 +251,10 @@ export default function CityPageClient({ data }: { data: CityData }) {
                 Older Sub-Zero Models We Repair in {data.city}
               </h2>
               <p className="text-slate-700 mb-6">
-                We repair out-of-warranty Sub-Zero refrigerators, including the older 500, 600 and 700 Series units. The years below are the production runs listed on Sub-Zero&apos;s own model timelines. The model number
-                is on the serial tag: for 500 and 600 Series over/under and side-by-side units it is inside the refrigerator door
-                near the top hinge, and for 700 Series units it is inside the cabinet to the left of the upper drawer.
+                {data.modelsIntro ?? "We repair out-of-warranty Sub-Zero refrigerators, including older 500, 600 and 700 Series units."}{" "}
+                Years made are from Sub-Zero&apos;s own model timelines. The model number is on the serial tag, inside the
+                refrigerator door near the top hinge on 500 and 600 Series combination units, and inside the cabinet to the
+                left of the upper drawer on 700 Series units.
               </p>
               <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
                 <table className="w-full text-left text-sm sm:text-base">
