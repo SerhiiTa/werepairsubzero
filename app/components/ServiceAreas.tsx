@@ -13,6 +13,8 @@ const areas = [
   { label: "Montrose", href: "/montrose/" },
   { label: "Heights", href: "/heights/" },
   { label: "West U and Rice", href: "/west-university/" },
+  { label: "Galleria", href: "/galleria/" },
+  { label: "Midtown", href: "/midtown/" },
   { label: "Conroe", href: "/conroe/" },
   { label: "Magnolia", href: "/magnolia/" },
   { label: "Montgomery", href: "/montgomery/" },

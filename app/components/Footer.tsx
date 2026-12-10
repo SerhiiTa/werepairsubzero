@@ -24,6 +24,8 @@ const serviceAreas = [
   { href: "/montrose/", label: "Montrose" },
   { href: "/heights/", label: "Heights" },
   { href: "/west-university/", label: "West U and Rice" },
+  { href: "/galleria/", label: "Galleria" },
+  { href: "/midtown/", label: "Midtown" },
   { href: "/montgomery-county/", label: "Montgomery County" },
   { href: "/conroe/", label: "Conroe" },
   { href: "/magnolia/", label: "Magnolia" },

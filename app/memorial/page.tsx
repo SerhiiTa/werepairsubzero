@@ -1,10 +1,12 @@
-import { pageMetadata, cityServiceSchema } from "../lib/seo";
+import { pageMetadata, cityServiceSchemaZips } from "../lib/seo";
 import CityPageClient from "../components/CityPageClient";
 import type { CityData } from "../components/CityPageClient";
+import { OLDER_MODELS } from "../lib/north";
+import { CENTRAL_AREAS } from "../lib/central";
 
 export const metadata = pageMetadata(
   "/memorial/",
-  "Sub-Zero Repair Memorial Houston TX | WeRepairSubZero.com",
+  "Sub-Zero Repair Memorial Houston TX 77024, 77079 | WeRepairSubZero.com",
   "Sub-Zero repair in Memorial, Houston TX. Serving Memorial Villages, Tanglewood, Spring Branch. Independent certified specialists. Call (346) 413-8813."
 );
 
@@ -15,10 +17,11 @@ const data: CityData = {
     "The Memorial area — encompassing the six Memorial Villages, Tanglewood, and Spring Branch — is one of Houston's most prestigious residential corridors. Homes here regularly feature Sub-Zero built-in refrigerators, wine storage units, and undercounter freezers. Our technicians know this area well and provide expert service with fair, transparent pricing.",
   photo: "/IMG_5562.jpeg",
   photoAlt: "Sub-Zero refrigerator repair Memorial Houston TX",
-  serviceSchema: cityServiceSchema(
+  serviceSchema: cityServiceSchemaZips(
     "Memorial",
     "/memorial/",
-    "Independent Sub-Zero repair specialists serving Memorial Houston — six Memorial Villages, Tanglewood, and Spring Branch."
+    "Independent Sub-Zero repair specialists serving Memorial Houston — six Memorial Villages, Tanglewood, and Spring Branch.",
+    ["77024", "77079"]
   ),
   breadcrumbSchema: {
     "@context": "https://schema.org",
@@ -29,6 +32,9 @@ const data: CityData = {
       { "@type": "ListItem", position: 3, name: "Memorial", item: "https://werepairsubzero.com/memorial/" },
     ],
   },
+  areasHeading: "ZIP Codes We Serve in Memorial",
+  areas: CENTRAL_AREAS.filter((a) => a.name === "Memorial").map(({ href, ...rest }) => { void href; return rest; }),
+  models: OLDER_MODELS,
   faqs: [
     { q: "Do you serve all six Memorial Villages?", a: "Yes — Hunters Creek, Piney Point, Bunker Hill, Spring Valley, Hedwig Village, and Hilshire Village are all within our service area. We work in these communities every week." },
     { q: "What about Hunters Creek Village?", a: "Yes. Hunters Creek is one of the most active areas for Sub-Zero repair in our network. Many homes there feature built-in Sub-Zero refrigeration." },
@@ -43,6 +49,9 @@ const data: CityData = {
     { label: "Houston", href: "/houston/" },
     { label: "Katy", href: "/katy/" },
     { label: "Bellaire", href: "/bellaire/" },
+    { label: "Galleria and Uptown", href: "/galleria/" },
+    { label: "River Oaks", href: "/river-oaks/" },
+    { label: "Repair cases", href: "/repairs/" },
   ],
 };
 

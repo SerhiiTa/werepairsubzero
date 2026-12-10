@@ -7,8 +7,8 @@ export const CENTRAL_AREAS = [
   { name: "Montrose", zips: "77006 (part of 77019)", href: "/montrose/" },
   { name: "Heights", zips: "77007, 77008, 77009", href: "/heights/" },
   { name: "West University and Rice", zips: "77005", href: "/west-university/" },
-  { name: "Museum District and Midtown", zips: "77002, 77004" },
-  { name: "Galleria and Uptown", zips: "77056, 77057" },
+  { name: "Museum District and Midtown", zips: "77002, 77004", href: "/midtown/" },
+  { name: "Galleria and Uptown", zips: "77056, 77057", href: "/galleria/" },
   { name: "Memorial", zips: "77024, 77079", href: "/memorial/" },
   { name: "Bellaire", zips: "77401", href: "/bellaire/" },
 ];
