@@ -107,24 +107,30 @@ async function sendToTelegram(text, env) {
 async function processBooking(lead, env) {
   const { providerEventId } = lead;
 
-  let crmSaved = await sendToWra(lead.wraPayload, env);
-  if (!crmSaved) {
+  // Test requests never reach the CRM as real leads.
+  let crmSaved = lead.isTest ? false : await sendToWra(lead.wraPayload, env);
+  if (!crmSaved && !lead.isTest) {
     await sleep(WRA_RETRY_DELAY_MS);
     crmSaved = await sendToWra(lead.wraPayload, env);
   }
-  if (!crmSaved) console.error(`WRA CRM failed twice for ${providerEventId}`);
+  if (!crmSaved && !lead.isTest) console.error(`WRA CRM failed twice for ${providerEventId}`);
 
-  const crmLine = crmSaved ? "CRM: saved" : "⚠️ CRM FAILED — save this lead manually";
+  const crmLine = lead.isTest
+    ? "CRM: skipped (test request)"
+    : crmSaved ? "CRM: saved" : "⚠️ CRM FAILED — save this lead manually";
   const text =
+    (lead.isTest ? "🧪 TEST REQUEST — do not dispatch\n" : "") +
     (lead.source === "ai-agent" ? "🤖 Sent by an AI agent (verify by phone)\n" : "") +
     (lead.callback
       ? `📲 Callback Request — WeRepairSubZero\n\n` +
         `👤 Name: ${lead.name}\n` +
         `📞 Phone: ${lead.phone}\n` +
+        (lead.email ? `✉️ Email: ${lead.email}\n` : "") +
         `🔧 Issue: ${lead.issue}\n\n`
       : `🔧 New Booking — WeRepairSubZero\n\n` +
         `👤 Name: ${lead.name}\n` +
         `📞 Phone: ${lead.phone}\n` +
+        (lead.email ? `✉️ Email: ${lead.email}\n` : "") +
         `📍 Address: ${lead.address}, ZIP: ${lead.zip}` +
         `${lead.outsideArea ? " (outside listed area)" : ""}\n` +
         `📅 Date: ${formatDateForDisplay(lead.date)}, Time: ${lead.time}\n` +
@@ -134,7 +140,7 @@ async function processBooking(lead, env) {
   const telegramSent = await sendToTelegram(text, env);
   if (!telegramSent) console.error(`Telegram notification failed for ${providerEventId}`);
 
-  if (!crmSaved && !telegramSent) {
+  if (!crmSaved && !telegramSent && !lead.isTest) {
     // Nobody has this lead yet — keep it in KV (no TTL) for manual recovery.
     try {
       await env.BOOKINGS_KV.put(

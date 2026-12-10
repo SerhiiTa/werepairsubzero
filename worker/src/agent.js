@@ -31,7 +31,21 @@ const SERVICE_ZIPS = [
   ["Cypress", 77429, 77433],
   ["Pearland", 77581, 77584],
   ["Bellaire", 77401, 77401],
+  // North cluster. Pending confirmation of the ZIP list; keep in sync with /llms.txt.
+  ["Conroe", 77301, 77306],
+  ["Magnolia", 77354, 77355],
+  ["Montgomery", 77316, 77316],
+  ["Montgomery", 77356, 77356],
 ];
+
+// Area pages that exist on the site. Add a city here when its page is published.
+const AREA_PAGES = {
+  Houston: "/houston/",
+  Katy: "/katy/",
+  "Sugar Land": "/sugar-land/",
+  "The Woodlands": "/the-woodlands/",
+  Bellaire: "/bellaire/",
+};
 
 const TIME_WINDOWS = {
   morning: "Morning 8am–12pm",
@@ -51,6 +65,8 @@ const contactProps = {
   name: str("Customer's full name"),
   phone: str("US phone number, 10 digits"),
   issue: str("What is wrong, with the Sub-Zero model or error code if known (10-800 characters)"),
+  email: str("Customer's email address (optional)"),
+  is_test: { type: "boolean", description: "Set true only for test requests: they are not saved to the CRM as real leads" },
 };
 
 export const TOOLS = [
@@ -75,7 +91,11 @@ export const TOOLS = [
         address: str("Street address and city"),
         zip: str("5-digit ZIP code"),
         date: str("Preferred date, YYYY-MM-DD, Monday to Saturday, today or later (Houston time)"),
-        time_window: { type: "string", enum: Object.keys(TIME_WINDOWS) },
+        time_window: {
+          type: "string",
+          enum: Object.keys(TIME_WINDOWS),
+          description: "Arrival window (Houston time): morning = 8am-12pm, afternoon = 12pm-3pm, late_afternoon = 3pm-6pm",
+        },
       },
       required: ["name", "phone", "address", "zip", "issue", "date", "time_window"],
     },
@@ -126,6 +146,7 @@ function reply(body, status = 200) {
 
 const fail = (error, message, status = 400) => reply({ ok: false, error, message }, status);
 
+const validEmail = (v) => /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const text = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 function serviceCity(zip) {
@@ -189,6 +210,9 @@ async function submit(tool, args, request, env, ctx, processBooking) {
   if (!digits) return fail("invalid_phone", "phone must be a valid 10-digit US number");
   if (issue.length < 10) return fail("invalid_issue", "issue needs at least 10 characters");
   const phone = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+  const email = text(args.email, 120);
+  if (email && !validEmail(email)) return fail("invalid_email", "email is not valid; omit it if unknown");
+  const isTest = args.is_test === true || /^\s*TEST ONLY/i.test(issue);
 
   const isRepair = tool === "request_repair";
   let address = "", zip = "", date = "", time = "";
@@ -205,7 +229,7 @@ async function submit(tool, args, request, env, ctx, processBooking) {
   }
 
   // Same request sent again within 24h is acknowledged, not processed again.
-  const hash = await sha256([tool, digits, zip, date, time, issue.toLowerCase()].join("|"));
+  const hash = await sha256([tool, digits, zip, date, time, issue.toLowerCase(), isTest].join("|"));
   const providerEventId = `werepairsubzero-agent-${hash.slice(0, 32)}`;
   const received = {
     ok: true,
@@ -241,7 +265,7 @@ async function submit(tool, args, request, env, ctx, processBooking) {
       serviceType: "Refrigerator Repair",
       applianceType: "Refrigerator",
       brand: "Sub-Zero",
-      problemDescription: `[AI agent${isRepair ? "" : " — callback request"}] ${issue}`,
+      problemDescription: `[AI agent${isRepair ? "" : " — callback request"}] ${issue}${email ? ` (Email: ${email})` : ""}`,
     },
     attribution: { websiteDomain: "werepairsubzero.com", landingPageUrl: page },
   };
@@ -250,8 +274,8 @@ async function submit(tool, args, request, env, ctx, processBooking) {
   ctx.waitUntil(
     processBooking(
       {
-        providerEventId, name, phone, address, zip, issue, date, time, page, wraPayload,
-        source: "ai-agent", callback: !isRepair, outsideArea,
+        providerEventId, name, phone, email, address, zip, issue, date, time, page, wraPayload,
+        source: "ai-agent", callback: !isRepair, outsideArea, isTest,
       },
       env
     )
@@ -288,6 +312,8 @@ async function runTool(tool, args, request, env, ctx, processBooking) {
     const city = serviceCity(zip);
     return reply({
       ok: true, zip, in_listed_area: Boolean(city), area: city,
+      ...(city && AREA_PAGES[city] && { page: `${SITE}${AREA_PAGES[city]}` }),
+      ...(city && { pricing_note: "Same prices everywhere in the service area; no travel fee." }),
       ...(!city && { message: `Not in the listed area. Call ${PHONE} to confirm.` }),
     });
   }
@@ -297,6 +323,7 @@ async function runTool(tool, args, request, env, ctx, processBooking) {
       currency: "USD",
       diagnostic: { price: 120, note: "Applied toward the work if the repair proceeds" },
       maintenance: { starting_price: 285 },
+      travel_fee: "None. The same diagnostic price applies anywhere in the service area.",
       repair: "Quoted by the technician before work starts",
       warranty: "90 days on labor, 1 year on parts",
     });

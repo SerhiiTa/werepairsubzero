@@ -21,7 +21,7 @@ Last updated: December 9, 2026
 - Not serviced: other brands, washers, dryers, ovens, dishwashers. If a unit is still under the manufacturer's warranty, the customer should contact Sub-Zero first
 
 ## Service area ZIP codes
-77001-77099 (Houston), 77449-77450 and 77494 (Katy), 77478-77479 (Sugar Land), 77380-77389 (The Woodlands), 77373-77379 (Spring), 77429-77433 (Cypress), 77581-77584 (Pearland), 77401 (Bellaire)
+77001-77099 (Houston), 77449-77450 and 77494 (Katy), 77478-77479 (Sugar Land), 77380-77389 (The Woodlands), 77373-77379 (Spring), 77429-77433 (Cypress), 77581-77584 (Pearland), 77401 (Bellaire), 77301-77306 (Conroe), 77354-77355 (Magnolia), 77316 and 77356 (Montgomery)
 
 ## API for AI agents
 - Describe tools: GET https://werepairsubzero-booking.werepairsubzero.workers.dev/agent
