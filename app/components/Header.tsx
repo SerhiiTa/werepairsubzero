@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Menu, X, ChevronDown, MapPin } from "lucide-react";
 import { AREA_GROUPS } from "../lib/areas";
@@ -15,6 +15,23 @@ const links = [
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [areasOpen, setAreasOpen] = useState(false);
+  // Swipe up to close the mobile menu. Only counts when the touch began with the
+  // menu scrolled to its end, so scrolling a long list never closes it by accident.
+  const swipe = useRef<{ x: number; y: number; atEnd: boolean } | null>(null);
+  const onMenuTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    const t = e.touches[0];
+    swipe.current = { x: t.clientX, y: t.clientY, atEnd: el.scrollTop + el.clientHeight >= el.scrollHeight - 2 };
+  };
+  const onMenuTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const start = swipe.current;
+    swipe.current = null;
+    if (!start || !start.atEnd) return;
+    const t = e.changedTouches[0];
+    const dy = t.clientY - start.y;
+    const dx = t.clientX - start.x;
+    if (dy < -60 && Math.abs(dx) < Math.abs(dy)) setOpen(false);
+  };
 
   return (
     <header className="sticky top-0 z-50 bg-[#ffffff] border-b border-slate-100 shadow-sm">
@@ -104,6 +121,8 @@ export default function Header() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             className="md:hidden border-t border-slate-100 bg-white max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain"
+            onTouchStart={onMenuTouchStart}
+            onTouchEnd={onMenuTouchEnd}
           >
             <nav className="flex flex-col px-4 py-4 gap-4 text-sm font-medium">
               {links.map((l) => (
@@ -156,6 +175,15 @@ export default function Header() {
                 <Phone size={15} />
                 (346) 413-8813
               </a>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close menu"
+                className="flex flex-col items-center gap-1 pt-1 pb-2 text-xs text-slate-400"
+              >
+                <span className="block h-1 w-10 rounded-full bg-slate-300" />
+                Swipe up or tap to close
+              </button>
             </nav>
           </motion.div>
         )}
