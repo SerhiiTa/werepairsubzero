@@ -35,8 +35,216 @@ const SZ_FROST = "https://www.subzero-wolf.com/assistance/answers/sub-zero/commo
 const SZ_GUIDE = "https://www.subzero-wolf.com/-/media/files/united-states/product-downloads/sub-zero-wolf/use-and-care/sub-zero/classic_ucg.pdf";
 const SZ_WARRANTY = "https://www.subzero-wolf.com/warranty";
 const FOOD = "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage";
+const SZ_736 = "https://assets.ajmadison.com/ajmadison/itemdocs/QR736TC.pdf";
+const OLD_CASE = "/repairs/sub-zero-freezer-fan-noise-houston-77041/";
+const CYPRESS = "sub-zero-sealed-systems-cross-connected-cypress-77429";
 
 export const CASES: RepairCase[] = [
+  {
+    slug: CYPRESS,
+    title: "Sub-Zero Not Cooling in Cypress, TX: Two Sealed Systems Joined Into One (736TC Repair Case, 77429)",
+    metaTitle: "Sub-Zero Not Cooling: Cross-Connected Sealed Systems",
+    description:
+      "A Cypress 77429 Sub-Zero 736TC cooled poorly because an earlier repair joined two sealed systems into one. What we found, the fix and what to check.",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    facts: [
+      { label: "Model", value: "Sub-Zero 736TC (a pair of integrated units installed side by side)" },
+      { label: "Area", value: "Cypress, TX 77429" },
+      { label: "Complaint", value: "One unit cooled poorly, in both its fresh-food and its freezer section" },
+      { label: "Found", value: "Two sealed systems joined into one circuit with two different compressors, left by a repair about nine years earlier" },
+      { label: "Fix", value: "New original Sub-Zero compressors; the sealed systems separated again" },
+      { label: "Result", value: "Cooling restored in both sections" },
+    ],
+    intro: [
+      "Picture a refrigerator that almost works. The food stays cold enough that nobody panics, the freezer is never quite hard, the fresh-food side never quite cold. In this Cypress kitchen, that went on for about nine years.",
+      "The cause was not a worn-out part. An earlier repair had joined two sealed systems that are built to stay independent. Below is what we found, why it matters, how it was fixed, and what you can safely check if your own Sub-Zero is not cooling.",
+    ],
+    cover: {
+      file: "front-panels.jpg", width: 900, height: 887,
+      alt: "Two integrated Sub-Zero units installed side by side behind white beadboard custom cabinet panels in a Cypress, Texas kitchen",
+      caption: "Two integrated Sub-Zero units behind matching custom panels. Nothing on the outside shows what is behind them.",
+    },
+    sections: [
+      {
+        id: "complaint",
+        heading: "The complaint: one unit never cooled properly",
+        blocks: [
+          { p: "The owner has two integrated Sub-Zero units installed side by side in a kitchen in Cypress, ZIP 77429. The complaint was about one of them: neither its fresh-food section nor its freezer section was cooling the way it should." },
+          { p: "The label on the unit reads model 736TC. Sub-Zero's [quick reference for the 736TC(I)](" + SZ_736 + ") describes it as an integrated combination unit with an upper refrigerator and freezer drawers, made to blend into custom cabinetry. The panels, handles and cabinet trim are the owner's; the cooling machinery behind them is Sub-Zero's." },
+          { photo: {
+            file: "fresh-food-section.jpg", width: 900, height: 1200,
+            alt: "Empty fresh-food compartment of a Sub-Zero 736TC with the electronic control panel lit and two boxes of baking soda on the glass shelf",
+            caption: "The fresh-food section, emptied before the repair. The owner reported that this unit was not cooling properly.",
+          } },
+          { p: "A problem like this rarely announces itself. The unit runs, the light comes on, the compressor hums, and some cooling happens. That is why a half-working sealed system can be lived with for a long time." },
+        ],
+      },
+      {
+        id: "four-systems",
+        heading: "Two units, four sealed systems",
+        blocks: [
+          { p: "These units use a dual refrigeration system. In plain terms, the refrigerator and the freezer each have their own sealed system with their own compressor. Sub-Zero lists the dual system among the features of the 736TC(I) in the quick reference linked above. One unit therefore holds two compressors, and two units side by side hold four." },
+          { p: "The rating label shows the same thing. It lists a separate refrigerant amount for each system, 4.5 oz for the refrigerator and 8.0 oz for the freezer, with R-134a as the refrigerant. The serial number is covered in the photo for the owner's privacy." },
+          { photo: {
+            file: "model-label.jpg", width: 1200, height: 571,
+            alt: "Sub-Zero rating label showing model 736TC, separate refrigerant amounts for refrigerator and freezer, R134a refrigerant and the date August 2007, with the serial number covered",
+            caption: "Rating label: model 736TC, R-134a, a separate amount for the refrigerator (4.5 oz) and for the freezer (8.0 oz). Dated August 2007. Serial number covered.",
+          } },
+          { p: "Every one of those systems is a closed loop with the same basic parts:" },
+          { table: {
+            head: ["Part", "What it does"],
+            rows: [
+              ["Compressor", "Pumps the refrigerant around the loop"],
+              ["Condenser", "Gives the heat back to the room air, which is why the grille at the bottom of the unit must stay clear"],
+              ["Evaporator", "The cold coil that takes the heat out of the compartment"],
+              ["Metering device and drier", "Control how much refrigerant reaches the evaporator and keep moisture out of the loop"],
+            ],
+          } },
+          { p: "Each system has its own refrigerant amount, its own operating pressures and its own controls. The freezer system has to run much colder than the refrigerator system, and its parts are sized for that job." },
+        ],
+      },
+      {
+        id: "found",
+        heading: "What we found: the two systems had been tied together",
+        blocks: [
+          { p: "With the machine compartment open, the piping told the story. Instead of two independent loops, the refrigerator system and the freezer system of this unit had been joined into one circuit, with two different compressors working in it." },
+          { p: "That is not how Sub-Zero builds these units, as the separate refrigerant amounts on the label show. The connection came from an earlier repair, about nine years ago, when the systems were put together incorrectly. The unit had been running in that condition ever since." },
+          { photo: {
+            file: "evaporator-frost.jpg", width: 900, height: 1200,
+            alt: "Evaporator coil with thick frost on the upper part and a nearly clear lower part",
+            caption: "Frost on an evaporator coil: thick on the upper part, almost none on the lower part.",
+          } },
+          { p: "Uneven frost like this shows that a coil is not being cooled evenly, but it does not prove why. Many different faults can leave frost behind. What settled this case was the plumbing in the machine compartment." },
+          { photo: {
+            file: "gauge.jpg", width: 800, height: 1067,
+            alt: "Digital refrigerant pressure gauge set to R134a lying on a blue moving blanket",
+            caption: "A digital pressure gauge in R-134a mode, one of the instruments used on this job.",
+          } },
+          { photo: {
+            file: "work-area.jpg", width: 900, height: 1200,
+            alt: "Open machine compartment of a built-in Sub-Zero unit with a compressor, evaporator tubing, gauges, a vacuum pump and tools laid out on a blanket",
+            caption: "The machine compartment open, with a moving blanket protecting the owner's floor.",
+          } },
+        ],
+      },
+      {
+        id: "why",
+        heading: "Why two sealed systems must stay separate",
+        blocks: [
+          { p: "The refrigerator and the freezer ask for different things from their refrigerant. When the two systems are joined into one circuit, neither gets what it was designed for:" },
+          { list: [
+            "Different jobs. The freezer coil runs far colder than the fresh-food coil, so each system is built for its own pressures.",
+            "Different compressors. Each compressor is matched to its own system and starts and stops with the needs of its own section. In one shared loop, one compressor can end up working against the other.",
+            "A refrigerant amount that fits neither coil. The label gives one amount for the refrigerator and another for the freezer. A merged loop has a single shared charge that does not match what either section needs.",
+            "More wear. Compressors that run long and work against each other age faster.",
+          ] },
+          { p: "The result is the one the owner lived with: weak cooling in both sections of the same unit, with the machine running and the cabinet never quite getting there. If you have had a sealed-system repair in the past and the unit has never been quite right since, tell your technician." },
+        ],
+      },
+      {
+        id: "repair",
+        heading: "The repair: new original compressors, two separate systems again",
+        blocks: [
+          { p: "We installed new original Sub-Zero compressors and redirected the piping so that each section again has its own independent sealed system." },
+          { photo: {
+            file: "new-compressor.jpg", width: 1200, height: 900,
+            alt: "New black compressor sitting on its Sub-Zero factory box next to brazing torches on a blue moving blanket",
+            caption: "A new compressor in its Sub-Zero box, with the brazing torches ready. The shipping label on the box is blurred.",
+          } },
+          { p: "A repair that opens a sealed system follows a fixed order, and the tools in the photos belong to it: silver brazing alloy and torches to make the joints, nitrogen to keep the inside of the tubing clean while brazing, a vacuum pump to pull the air and moisture out of the loop, and gauges to watch the system. After that the system gets the refrigerant amount printed on the rating label. A sealed system is charged by weight, not by guessing, because the amounts are only a few ounces." },
+          { p: "After the repair the unit started cooling normally in both sections, like a new one." },
+          { h3: "Why original parts" },
+          { p: "A compressor has to match the system it serves. We install original Sub-Zero compressors so that the replacement is the one the system was designed around." },
+        ],
+      },
+      {
+        id: "checks",
+        heading: "What to check before you call",
+        blocks: [
+          { p: "A sealed-system fault is only one of several reasons a Sub-Zero stops cooling well. These checks are safe, take a few minutes and give a technician useful information:" },
+          { steps: [
+            "Look at the control panel. Make sure the unit is on and write down any message or code.",
+            "Make sure every door and drawer closes fully and that the gaskets are clean and sealing.",
+            "If you have two units side by side, compare them. Note which unit is affected and whether the problem is in the fresh-food section, the freezer section or both.",
+            "Check the grille at the bottom of the unit. Dust, pet hair or stored items on it make the condenser work harder. Our [earlier case article](" + OLD_CASE + "#checklist) lists what to do about condenser cleaning.",
+            "Put an appliance thermometer inside and read it after several hours. Photograph the display and the thermometer.",
+            "Move food to another refrigerator or a cooler if the unit stays warm.",
+          ] },
+          { h3: "What not to do" },
+          { list: [
+            "Do not add refrigerant from a can or a kit. A sealed system does not use up refrigerant. A low amount means a leak or another fault, and the amount in these systems is only a few ounces.",
+            "Do not remove panels or touch the tubing in the machine compartment.",
+            "Do not keep resetting the power and hoping. A cooling problem that returns has a cause.",
+          ] },
+          { p: "If food has been warm, see the guidance on [FoodSafety.gov](" + FOOD + ") and use a thermometer instead of guessing." },
+        ],
+      },
+      {
+        id: "service-call",
+        heading: "Why the $120 service call costs what it does",
+        blocks: [
+          { p: "Our service call is $120. If you go ahead with the repair, that amount is applied toward the work, so you do not pay for the visit twice." },
+          { p: "It is a fair question why a visit that sometimes ends with a short answer costs that much. This case shows why:" },
+          { list: [
+            "Diagnosis is the work that prevents wrong repairs. With four sealed systems in one wall, a quick look could have blamed one compressor and replaced it, and the real problem would have stayed in the plumbing.",
+            "A sealed-system fault cannot be seen from the front of the unit. Finding it takes gauges, temperature readings and following the circuit.",
+            "The fee covers the technician's time and travel and the instruments brought to the job. We work on Sub-Zero only, so the person who diagnoses your unit knows how it should be built.",
+            "A wrong repair costs far more than a correct diagnosis. Parts and a second visit are the expensive part, not the first visit.",
+          ] },
+          { p: "You can read [who we are and how we work](/about/) before booking." },
+        ],
+      },
+      {
+        id: "local",
+        heading: "Sub-Zero service in Cypress and across Houston",
+        blocks: [
+          { p: "Cypress, ZIP codes 77429 through 77433, is part of our service area, together with [Houston](/houston/), [Memorial](/memorial/), [Katy](/katy/), [Bellaire](/bellaire/), [Sugar Land](/sugar-land/) and [The Woodlands](/the-woodlands/). We work Monday to Saturday, 8:00 AM to 6:00 PM." },
+          { p: "Houston's long, humid cooling season keeps a refrigerator's condenser working against warm air for most of the year, and built-in units sit inside cabinetry with limited airflow. A clear grille and correct sealed-system work matter more here than in a mild climate." },
+          { p: "More real jobs, with photos, are on our [repair cases page](/repairs/)." },
+        ],
+      },
+      {
+        id: "warranty",
+        heading: "Warranty: check first, but not for a unit this age",
+        blocks: [
+          { p: "The label on this unit is dated August 2007, so it was long past Sub-Zero's warranty periods. If your appliance is newer, check its coverage before paying for a repair. We explain the terms and how to look them up in the [warranty section of our earlier case](" + OLD_CASE + "#warranty), and Sub-Zero keeps the current terms on its [warranty page](" + SZ_WARRANTY + ")." },
+          { p: "WeRepairSubZero is an independent company that works on out-of-warranty Sub-Zero appliances and is not affiliated with Sub-Zero. Our repairs carry a 90-day labor warranty and a 1-year parts warranty." },
+        ],
+      },
+      {
+        id: "booking",
+        heading: "If your Sub-Zero is not cooling",
+        blocks: [
+          { p: "These details make the first visit faster:" },
+          { list: [
+            "The model number from the rating label, and which unit it is if you have two.",
+            "Which section is affected: fresh food, freezer or both.",
+            "Any message or code on the display.",
+            "Whether the unit has had a sealed-system repair before, and roughly when.",
+            "A photo of the thermometer reading.",
+          ] },
+          { p: "To set up a visit, [book online](/book/) or call (346) 413-8813. See also our [Sub-Zero repair and maintenance services](/#services)." },
+        ],
+      },
+      {
+        id: "faq",
+        heading: "Frequently asked questions",
+        blocks: [
+          { h3: "Does a Sub-Zero really have more than one compressor?" },
+          { p: "Units with a dual refrigeration system, such as the 736TC, have a separate sealed system and compressor for the refrigerator and for the freezer. Two such units side by side have four." },
+          { h3: "My refrigerator runs all the time but never gets cold. Is it the compressor?" },
+          { p: "Maybe, but not necessarily. A dirty condenser, a door that does not seal, a defrost problem or a sealed-system fault can all look the same from outside. It takes a diagnosis to tell them apart." },
+          { h3: "Can you just add refrigerant?" },
+          { p: "No. A sealed system does not consume refrigerant. If the amount is low, something is leaking or wrong, and it has to be fixed first. The amounts on these labels are only a few ounces, so they are charged by weight." },
+          { h3: "Is a unit from 2007 worth repairing?" },
+          { p: "It depends on the unit, and a diagnosis answers it. In this case the cabinet and the rest of the systems were sound, and with correct sealed systems and new original compressors the unit started cooling normally again." },
+          { h3: "Do you work on two Sub-Zero units installed side by side?" },
+          { p: "Yes. Each unit has its own model label and its own systems, so we diagnose them one at a time and tell you which unit and which section has the problem." },
+        ],
+      },
+    ],
+  },
   {
     slug: "sub-zero-freezer-fan-noise-houston-77041",
     title: "Loud Sub-Zero Freezer Noise: An Iced Evaporator Repair Case from Houston 77041",

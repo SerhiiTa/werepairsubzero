@@ -68,7 +68,13 @@
   </url>
   <url>
     <loc>https://werepairsubzero.com/repairs/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://werepairsubzero.com/repairs/sub-zero-sealed-systems-cross-connected-cypress-77429/</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

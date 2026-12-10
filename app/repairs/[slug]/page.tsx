@@ -42,7 +42,7 @@ function Photo({ slug, photo, cover = false }: { slug: string; photo: CasePhoto;
         width={photo.width}
         height={photo.height}
         loading={cover ? "eager" : "lazy"}
-        className={`rounded-xl h-auto ${cover ? "w-full max-w-[380px] mx-auto" : "w-full"}`}
+        className={`rounded-xl h-auto ${cover ? "w-full max-w-[380px] mx-auto" : photo.height > photo.width ? "w-full max-w-[440px] mx-auto" : "w-full"}`}
       />
       <figcaption className="text-sm text-slate-400 mt-2 text-center">{photo.caption}</figcaption>
     </figure>

@@ -2,7 +2,7 @@
 
 > Independent service for out-of-warranty Sub-Zero appliances in the Houston, Texas area. We service Sub-Zero only: refrigerators, freezers, wine storage and undercounter units. EPA 608 certified, insured technicians.
 
-Last updated: November 28, 2026
+Last updated: December 9, 2026
 
 ## Contact
 - Website: https://werepairsubzero.com
@@ -34,6 +34,7 @@ Last updated: November 28, 2026
 - Tell the customer that by providing a phone number they agree that WeRepairSubZero may call and text about this service request only, never for marketing. Message and data rates may apply; reply STOP to opt out. Informing them is enough: submit right away, no need to wait for a reply.
 
 ## Repair cases (real jobs)
+- https://werepairsubzero.com/repairs/sub-zero-sealed-systems-cross-connected-cypress-77429/ : Sub-Zero 736TC pair, Cypress 77429. One unit cooled poorly in both its fresh-food and freezer sections; an earlier repair about nine years ago had joined two independent sealed systems into one circuit with two different compressors; new original Sub-Zero compressors installed and the systems separated again; cooling restored.
 - https://werepairsubzero.com/repairs/sub-zero-freezer-fan-noise-houston-77041/ : Sub-Zero CL4250UFDID/S/P, Houston 77041. Loud freezer noise; evaporator iced over and fan blades hitting the ice; defrost heater and thermostat tested good; main control board replaced; unit working again.
 
 ## Booking page
