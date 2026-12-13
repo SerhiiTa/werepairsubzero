@@ -36,6 +36,7 @@ Last updated: December 9, 2026
 
 ## Repair cases (real jobs)
 - https://werepairsubzero.com/repairs/sub-zero-sealed-systems-cross-connected-cypress-77429/ : Sub-Zero 736TC pair, Cypress 77429. One unit cooled poorly in both its fresh-food and freezer sections; an earlier repair about nine years ago had joined two independent sealed systems into one circuit with two different compressors; new original Sub-Zero compressors installed and the systems separated again; cooling restored.
+- https://werepairsubzero.com/repairs/sub-zero-695-ice-maker-overfill-water-valve-houston-77024/ : Sub-Zero 695/F, Houston 77024 (Memorial area). Ice maker overfilled and water ran into the freezer; water valve replaced. The price is quoted after seeing the site (wood floors, wood door panels, built-in niche affect the work).
 - https://werepairsubzero.com/repairs/sub-zero-freezer-fan-noise-houston-77041/ : Sub-Zero CL4250UFDID/S/P, Houston 77041. Loud freezer noise; evaporator iced over and fan blades hitting the ice; defrost heater and thermostat tested good; main control board replaced; unit working again.
 
 ## Booking page

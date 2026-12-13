@@ -38,8 +38,180 @@ const FOOD = "https://www.foodsafety.gov/food-safety-charts/food-safety-during-p
 const SZ_736 = "https://assets.ajmadison.com/ajmadison/itemdocs/QR736TC.pdf";
 const OLD_CASE = "/repairs/sub-zero-freezer-fan-noise-houston-77041/";
 const CYPRESS = "sub-zero-sealed-systems-cross-connected-cypress-77429";
+const ICEMAKER = "sub-zero-695-ice-maker-overfill-water-valve-houston-77024";
+const SZ_ICEBLOCK = "https://www.subzero-wolf.com/assistance/answers/sub-zero/common/ice-block-or-water-leaking-in-ice-maker-area";
+const SZ_PSI = "https://www.subzero-wolf.com/assistance/answers/sub-zero/common/500-and-600-series-water-pressure-requirements";
 
 export const CASES: RepairCase[] = [
+  {
+    slug: ICEMAKER,
+    title: "Sub-Zero Ice Maker Overfilling and Flooding the Freezer: A Water Valve Repair in Houston 77024 (Model 695)",
+    metaTitle: "Sub-Zero Ice Maker Overflow: Water Valve Repair Guide",
+    description:
+      "A Sub-Zero 695 in Houston 77024 overfilled its ice maker and flooded the freezer. The cause, the water valve repair, what to check first, and why the price varies.",
+    published: "2026-12-13",
+    updated: "2026-12-13",
+    facts: [
+      { label: "Model", value: "Sub-Zero 695/F, built-in side-by-side with water and ice dispenser" },
+      { label: "Area", value: "Houston, TX 77024 (Memorial Drive and North Post Oak Lane area)" },
+      { label: "Complaint", value: "Ice maker overfilled; water ran from the ice maker into the freezer compartment" },
+      { label: "Cause", value: "The water valve was no longer controlling the water supply correctly" },
+      { label: "Fix", value: "Water valve replaced" },
+      { label: "Result", value: "Water supply under control again" },
+    ],
+    intro: [
+      "Water and a freezer do not mix. When an ice maker keeps filling after the ice mold is already full, the extra water has only one place to go: down into the freezer, where it freezes into a sheet or a solid block of ice.",
+      "That is what happened in this Memorial-area kitchen. Below is what the owner saw, what caused it, how the repair went, what you can safely check yourself, and why we do not quote a price for this kind of job before we see the kitchen.",
+    ],
+    cover: {
+      file: "unit-front.jpg", width: 900, height: 1200,
+      alt: "Stainless steel built-in Sub-Zero side-by-side refrigerator and freezer with a water and ice dispenser in a Houston kitchen",
+      caption: "The unit: a built-in Sub-Zero side-by-side with a water and ice dispenser.",
+    },
+    sections: [
+      {
+        id: "complaint",
+        heading: "The complaint: the ice maker kept filling and water reached the freezer",
+        blocks: [
+          { p: "The owner called from the Memorial area of Houston, ZIP 77024, near Memorial Drive and North Post Oak Lane. The ice maker in the freezer was overfilling. Water was not staying in the ice mold: it ran out of the ice maker area and into the freezer compartment." },
+          { p: "The appliance is a Sub-Zero built-in side-by-side with a water and ice dispenser in the refrigerator door. The rating label gives the model as 695/F. Knowing the exact model comes first on any job, because it decides which parts and service information apply." },
+          { photo: {
+            file: "model-label.jpg", width: 1200, height: 432,
+            alt: "Sub-Zero rating label showing model 695/F, 4.5 oz refrigerant for the refrigerator, 7.0 oz for the freezer, R134a and the date February 2007, with the serial number covered",
+            caption: "Rating label: model 695/F, R-134a, a separate refrigerant amount for the refrigerator (4.5 oz) and the freezer (7.0 oz). Dated February 2007. Serial number covered for privacy.",
+          } },
+          { p: "An overfilling ice maker is more than an annoyance. Water that reaches the freezer can freeze around the ice maker and the bin, jam the ice maker, and in some cases find its way out of the freezer onto the floor." },
+        ],
+      },
+      {
+        id: "how-it-works",
+        heading: "How the ice maker gets its water",
+        blocks: [
+          { p: "The ice maker does not control the water by itself. A water line from the house comes to the appliance and ends at a water valve, a small electrically operated valve near the floor. When the ice maker asks for water, the control opens the valve for a short time. The water goes through a tube to the ice mold and freezes into cubes. The same valve assembly also supplies the water dispenser in the door." },
+          { p: "Everything depends on the valve closing completely when the signal stops. If it does not, water keeps trickling or flowing toward the ice maker and the mold overfills." },
+          { photo: {
+            file: "water-valves.jpg", width: 1200, height: 900,
+            alt: "Water valve assembly with blue plastic bodies and metal mounting brackets at the base of a Sub-Zero unit, one section pulled out onto the tile floor",
+            caption: "The water valve assembly at the base of the unit, pulled out so the valve could be replaced.",
+          } },
+        ],
+      },
+      {
+        id: "causes",
+        heading: "Why an ice maker overfills: the causes in the order we check them",
+        blocks: [
+          { p: "Sub-Zero's own page on [ice blocks and water leaking in the ice maker area](" + SZ_ICEBLOCK + ") names three causes: a jammed ice cube, a water valve that is not operating properly, and an incorrect water fill setting. It also lists low water pressure to the unit as a cause. In practice we look at them like this:" },
+          { table: {
+            head: ["Possible cause", "What it looks like", "How it is checked"],
+            rows: [
+              ["Jammed ice cube or obstruction", "Ice maker stops mid-cycle, water spills near the mold", "Look in the ice maker and bin; clear the jam"],
+              ["Ice bin not seated or not level", "Water or ice builds up around the bin", "Reseat the bin; see whether the water stops when it is removed"],
+              ["Frozen fill tube or ice in the fill cup", "Water is diverted and spills over", "Look for ice around the tube and the ice maker"],
+              ["Water pressure outside the range", "Valve does not work or close properly", "Pressure check by a plumber; Sub-Zero gives the range for your series"],
+              ["Water valve not shutting off", "Water keeps coming after the cycle should end", "Watch the fill cycle; replace the valve if water does not stop"],
+            ],
+          } },
+          { p: "In this kitchen the water valve was the part that had to be replaced." },
+        ],
+      },
+      {
+        id: "repair",
+        heading: "The repair: replacing the water valve",
+        blocks: [
+          { p: "The valve sits low in the machine area at the base of the unit. To reach it, the appliance has to come forward out of its opening, the water line is shut off and disconnected, and the valve is replaced together with its connections." },
+          { photo: {
+            file: "wiring-lint.jpg", width: 1200, height: 900,
+            alt: "Close-up of a wiring connector and metal bracket at the water valve covered with a thick layer of dust and lint",
+            caption: "The area around the valve wiring before cleaning: a thick layer of dust and lint.",
+          } },
+          { p: "While the valve area is open, it is also the right moment to clean it. Dust and lint settle on wiring and brackets low in the cabinet, and they are easy to remove with the unit pulled out. The usual steps for a job like this:" },
+          { steps: [
+            "Protect the floor and the front of the appliance.",
+            "Shut off the water supply and the ice maker, then disconnect power.",
+            "Pull the appliance forward from its opening to reach the base.",
+            "Disconnect the water lines and the valve wiring; note where each one goes.",
+            "Install the new water valve and reconnect lines and wiring.",
+            "Restore water and power, and check every connection for leaks.",
+            "Run the ice maker through a fill cycle and confirm that the water stops when it should.",
+            "Clean the area, push the appliance back, and leave the floor clean and dry.",
+          ] },
+        ],
+      },
+      {
+        id: "price",
+        heading: "Why we do not post a price for this repair",
+        blocks: [
+          { p: "The part is only one piece of this job. What changes the price a great deal is the house around the appliance, and we only know that once we see it." },
+          { list: [
+            "Wood floors. A heavy built-in appliance cannot simply be slid across wood. The floor has to be protected, and that takes time and materials.",
+            "Wood panels or overlays on the doors. Custom wood fronts add weight and are easy to scratch or knock, so the unit must be handled more carefully.",
+            "Appliances set into a niche. Taking a built-in out of its opening often needs a second technician, and sometimes more than one trip to the vehicle for equipment.",
+            "Water damage that is already there. If water reached the floor or the cabinet, that has to be looked at before the unit goes back.",
+            "The condition of the appliance. Lint, corrosion or old connections change how long the work takes.",
+          ] },
+          { p: "A flat number published online would be wrong for most kitchens: too high for an easy one, too low for a hard one. So we give the price after we know the conditions, and we explain it before any work begins." },
+        ],
+      },
+      {
+        id: "first-steps",
+        heading: "What you can do first if your ice maker overfills",
+        blocks: [
+          { p: "Stopping the water quickly matters more than finding the cause. These steps are safe for most owners:" },
+          { steps: [
+            "Turn off the ice maker (the control arm or the switch for your model).",
+            "Take out the ice bin and see whether the water keeps flowing. Sub-Zero suggests this check on its [ice leak page](" + SZ_ICEBLOCK + ").",
+            "If water keeps coming, close the water supply valve to the appliance.",
+            "Soak up standing water and look at the floor and cabinet bottom for moisture.",
+            "Do not chip ice with a knife or screwdriver. You can puncture the liner or damage the ice maker.",
+            "Keep the freezer door closed when you can, and move items from affected shelves.",
+            "Call for service. A valve that does not shut off will not fix itself.",
+          ] },
+          { p: "Water pressure matters too. Sub-Zero states that all [500 and 600 Series models need 20 to 100 psi of steady water pressure](" + SZ_PSI + ") for the ice maker and water dispenser to work properly. Sub-Zero does not provide a tool to check it, so a plumber is the right person to measure it if you suspect a problem." },
+        ],
+      },
+      {
+        id: "warranty",
+        heading: "Warranty and who to call",
+        blocks: [
+          { p: "Check whether your appliance is still covered before calling an independent company. Sub-Zero's [warranty page](" + SZ_WARRANTY + ") explains the terms. If the unit is covered, contact Sub-Zero first." },
+          { p: "If it is out of warranty, we can help. Our repairs carry a 90-day labor warranty and a 1-year parts warranty. You can read [who we are and how we work](/about/) before booking." },
+        ],
+      },
+      {
+        id: "booking",
+        heading: "Booking a visit in Memorial and nearby",
+        blocks: [
+          { p: "These details make the first visit faster:" },
+          { list: [
+            "The model number from the rating label.",
+            "When the overfilling started and whether it happens on every cycle.",
+            "A photo of the ice maker and bin, and of any ice or water in the freezer.",
+            "What the floor and the door fronts are made of, and whether the appliance sits in a niche.",
+            "Whether the water supply to the appliance has been shut off.",
+          ] },
+          { p: "We serve [Memorial](/memorial/), [Houston](/houston/), [Katy](/katy/), [Bellaire](/bellaire/), [Sugar Land](/sugar-land/) and [The Woodlands](/the-woodlands/). To set up a visit, [book online](/book/) or call (346) 413-8813. See also our [Sub-Zero repair and maintenance services](/#services) and another real case: [a loud Sub-Zero freezer caused by an iced evaporator](" + OLD_CASE + ")." },
+        ],
+      },
+      {
+        id: "faq",
+        heading: "Frequently asked questions",
+        blocks: [
+          { h3: "Why is water coming out of my Sub-Zero ice maker into the freezer?" },
+          { p: "The most common reasons are a water valve that does not shut off, a jammed ice cube, an ice bin that is not seated, or water pressure outside the range. The valve was the cause in this case." },
+          { h3: "Can I keep using the freezer while it overfills?" },
+          { p: "Turn off the ice maker and close the water supply to the appliance first. Then the freezer can keep cooling while you wait for service, but water that has already frozen will need to be cleared." },
+          { h3: "Is replacing a water valve a big repair?" },
+          { p: "The part itself is not the hard part. Getting to it is: the appliance has to be moved out of its opening, and the floor and the finish have to be protected. That is why the price depends on the kitchen." },
+          { h3: "Why will you not give me a price over the phone?" },
+          { p: "Because floors, door panels, the way the unit is installed and the damage already present all change the work. We would rather tell you an accurate price after we see the conditions than a number that turns out to be wrong." },
+          { h3: "Does my floor have to be protected?" },
+          { p: "Yes, always. On wood floors, and with wood door panels, we take extra steps to protect them, and we allow the time that takes." },
+          { h3: "Do you repair appliances that are still under warranty?" },
+          { p: "Our work is on out-of-warranty Sub-Zero appliances. If yours is still covered, contact Sub-Zero first." },
+        ],
+      },
+    ],
+  },
   {
     slug: CYPRESS,
     title: "Sub-Zero Not Cooling in Cypress, TX: Two Sealed Systems Joined Into One (736TC Repair Case, 77429)",
