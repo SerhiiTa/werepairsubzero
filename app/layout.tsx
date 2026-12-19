@@ -5,6 +5,7 @@ import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { BookingModalProvider } from "./components/BookingModal";
+import ChatWidget from "./components/ChatWidget";
 import { SITE_URL, BUSINESS_ID, AGENT_API_URL } from "./lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -106,6 +107,7 @@ export default function RootLayout({
       </Script>
       <body className="font-sans antialiased text-[#1E293B]">
         <BookingModalProvider>{children}</BookingModalProvider>
+        <ChatWidget />
       </body>
     </html>
   );
