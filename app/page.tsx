@@ -5,6 +5,7 @@ import Services from "./components/Services";
 import WhyUs from "./components/WhyUs";
 import ServiceAreas from "./components/ServiceAreas";
 import RecentCases from "./components/RecentCases";
+import TeamSection from "./components/TeamSection";
 import CTATestimonial from "./components/CTATestimonial";
 import Footer from "./components/Footer";
 
@@ -23,6 +24,7 @@ export default function Home() {
         <Services />
         <WhyUs />
         <ServiceAreas />
+        <TeamSection />
         <RecentCases />
         <CTATestimonial />
       </main>

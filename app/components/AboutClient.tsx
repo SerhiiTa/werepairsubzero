@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import Header from "./Header";
 import Footer from "./Footer";
+import TeamSection from "./TeamSection";
 import { useBookingModal } from "./BookingModal";
 import { useState } from "react";
 
@@ -277,6 +278,7 @@ export default function AboutClient() {
             </motion.div>
           </div>
         </section>
+        <TeamSection />
       </main>
       <Footer />
     </>

@@ -4,15 +4,15 @@ import type { CityData } from "../components/CityPageClient";
 
 export const metadata = pageMetadata(
   "/sugar-land/",
-  "Sub-Zero Repair Sugar Land TX | WeRepairSubZero.com",
-  "Sub-Zero repair in Sugar Land, TX. Serving First Colony, Telfair, New Territory. Independent EPA 608 certified specialists. Call (346) 413-8813."
+  "Sub-Zero Repair in Sugar Land, TX | Local Independent Specialist",
+  "Sub-Zero refrigerator repair in Sugar Land, TX by a local independent specialist. First Colony, Telfair, Riverstone, New Territory, Richmond. $120 diagnostic applied to repair. Call (346) 413-8813."
 );
 
 const data: CityData = {
   city: "Sugar Land",
   h1: "Sub-Zero Repair in Sugar Land, TX",
   intro:
-    "Sugar Land's upscale communities — First Colony, Telfair, Riverstone, and New Territory — are known for high-end kitchen appliances including Sub-Zero refrigerators and freezers. We provide expert repair service throughout Sugar Land and the Fort Bend County area.",
+    "Sugar Land's upscale communities — First Colony, Telfair, Riverstone, and New Territory — are known for high-end kitchen appliances including Sub-Zero refrigerators and freezers. Sub-Zero repair in Sugar Land is done by Serhii, an independent Sub-Zero specialist who works in Sugar Land, Richmond, Fulshear and Katy, so the technician who diagnoses your unit works close to your home.",
   photo: "/IMG_2886.jpeg",
   photoAlt: "Sub-Zero refrigerator repair Sugar Land TX",
   serviceSchema: cityServiceSchema(
@@ -30,6 +30,7 @@ const data: CityData = {
     ],
   },
   faqs: [
+    { q: "Who repairs Sub-Zero refrigerators in Sugar Land?", a: "Serhii, an independent Sub-Zero repair specialist, covers Sugar Land, Richmond, Fulshear, Katy and Memorial. We are a group of independent specialists who each work in their own part of the Houston area, and we repair Sub-Zero only. See [our team](/about/#team)." },
     { q: "Do you serve First Colony in Sugar Land?", a: "Yes — First Colony, Telfair, Riverstone, and New Territory are all within our Sugar Land service area. We're in these communities regularly." },
     { q: "Which Sugar Land ZIP codes do you cover?", a: "We serve 77478 and 77479 (Sugar Land proper), as well as surrounding Fort Bend County communities including Missouri City and Stafford." },
     { q: "Do you service Telfair and Riverstone?", a: "Yes. Both Telfair and Riverstone have high concentrations of Sub-Zero appliances in custom and semi-custom homes. Our technicians service them regularly." },

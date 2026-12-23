@@ -9,6 +9,7 @@ import { useState } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
 import { useBookingModal } from "./BookingModal";
+import TeamSection from "./TeamSection";
 
 // ── types ─────────────────────────────────────────────────────────────────────
 
@@ -300,6 +301,8 @@ export default function CityPageClient({ data }: { data: CityData }) {
             </div>
           </div>
         </section>
+
+        <TeamSection city={data.city} />
 
         {/* Repair cases from this area */}
         {data.cases && data.cases.length > 0 && (
