@@ -39,10 +39,159 @@ const SZ_736 = "https://assets.ajmadison.com/ajmadison/itemdocs/QR736TC.pdf";
 const OLD_CASE = "/repairs/sub-zero-freezer-fan-noise-houston-77041/";
 const CYPRESS = "sub-zero-sealed-systems-cross-connected-cypress-77429";
 const ICEMAKER = "sub-zero-695-ice-maker-overfill-water-valve-houston-77024";
+const SUGARLAND632 = "sub-zero-632-refrigerator-overcooling-control-board-sugar-land-77498";
+const SZ_TEMP = "https://www.subzero-wolf.com/assistance/answers/sub-zero/common/refrigerator-and-freezer-temperature-settings";
 const SZ_ICEBLOCK = "https://www.subzero-wolf.com/assistance/answers/sub-zero/common/ice-block-or-water-leaking-in-ice-maker-area";
 const SZ_PSI = "https://www.subzero-wolf.com/assistance/answers/sub-zero/common/500-and-600-series-water-pressure-requirements";
 
 export const CASES: RepairCase[] = [
+  {
+    slug: SUGARLAND632,
+    title: "Sub-Zero Refrigerator Too Cold and Freezing Food: A Control Board Repair in Sugar Land 77498 (Model 632/S)",
+    metaTitle: "Sub-Zero Refrigerator Too Cold: Control Board Repair",
+    description:
+      "A Sub-Zero 632/S in Sugar Land 77498 showed 15°F in the refrigerator instead of 37°F. A failed relay on the control board kept the compressor running. What we found and how it was fixed.",
+    published: "2026-12-23",
+    updated: "2026-12-23",
+    facts: [
+      { label: "Model", value: "Sub-Zero 632/S, built-in side-by-side" },
+      { label: "Area", value: "Sugar Land, TX 77498" },
+      { label: "Complaint", value: "Refrigerator section far too cold; the display showed 15°F instead of about 37°F" },
+      { label: "Found", value: "A power relay on the main control board had failed and did not switch the compressor off when it should" },
+      { label: "Fix", value: "Main control board replaced" },
+      { label: "Result", value: "Refrigerator section controlled by the board again" },
+    ],
+    intro: [
+      "Most people call a repair company when a refrigerator is too warm. This Sugar Land owner called because it was far too cold: the display showed 15°F in the refrigerator section.",
+      "Too cold is a real fault, not a lucky break. Below is what the owner saw, what caused it, how the repair went, and what to do if your own Sub-Zero starts freezing the fresh food.",
+    ],
+    cover: {
+      file: "unit-front.jpg", width: 900, height: 1200,
+      alt: "Stainless steel built-in Sub-Zero side-by-side refrigerator and freezer with tall tubular handles in a Sugar Land home",
+      caption: "The unit: a built-in Sub-Zero 632/S side-by-side in a Sugar Land home.",
+    },
+    sections: [
+      {
+        id: "complaint",
+        heading: "The complaint: the refrigerator section was at 15°F",
+        blocks: [
+          { p: "The owner lives in Sugar Land, ZIP 77498. The refrigerator section of the unit was running much too cold, and the control panel showed it: 15°F instead of about 37°F." },
+          { photo: {
+            file: "display.jpg", width: 1200, height: 579,
+            alt: "Blue lit control panel display of a Sub-Zero showing two temperature readings and the word ICE",
+            caption: "The control panel display during the visit. The owner reported 15°F in the refrigerator section where about 37°F was expected.",
+          } },
+          { p: "For comparison, Sub-Zero says that on products with an electronic control panel, a [refrigerator set to 38°F and a freezer set to 0°F](" + SZ_TEMP + ") are the ideal food storage temperatures. A fresh-food section at 15°F is 17 degrees below freezing." },
+          { photo: {
+            file: "fresh-food-section.jpg", width: 900, height: 1200,
+            alt: "Emptied fresh-food section of a Sub-Zero 632 with glass shelves, crisper drawers and the control panel at the top",
+            caption: "The fresh-food section, emptied for the repair.",
+          } },
+        ],
+      },
+      {
+        id: "model",
+        heading: "The unit: a Sub-Zero 632/S from 2002",
+        blocks: [
+          { p: "The rating label gives the model as 632/S, refrigerant R-134a, and a date of December 2002. It is an out-of-warranty unit that is more than twenty years old and still worth repairing, as this case shows." },
+          { photo: {
+            file: "model-label.jpg", width: 1200, height: 383,
+            alt: "Sub-Zero rating label showing model 632/S, R134a refrigerant and the date December 2002, with the serial number covered",
+            caption: "Rating label: model 632/S, R-134a, dated December 2002. Serial number covered for privacy.",
+          } },
+        ],
+      },
+      {
+        id: "cause",
+        heading: "What went wrong: the board could not switch the compressor off",
+        blocks: [
+          { p: "A Sub-Zero keeps its temperature with a simple loop. Sensors report the temperature in each section to the main control board. When a section is warmer than its setting, the board powers the cooling parts, including the compressor. When it is cold enough, the board is supposed to stop them." },
+          { p: "The board does the switching with relays, small electrically operated switches. In this unit, a power relay on the main control board had failed. It no longer switched the compressor off when it should have. The compressor kept running, and the refrigerator section kept getting colder than its setting, down to 15°F." },
+          { p: "That explains the symptom. The setting was not the issue, and the compressor itself did not need replacing. The part that failed was the switch that is supposed to turn it off." },
+          { h3: "Why a unit like this is a small problem that gets expensive" },
+          { list: [
+            "Food in the fresh-food section freezes: lettuce, milk, eggs, produce and drinks.",
+            "Glass bottles and cans can crack when the liquid in them freezes.",
+            "A compressor that never rests wears faster and uses far more electricity.",
+          ] },
+        ],
+      },
+      {
+        id: "repair",
+        heading: "The repair: a new main control board",
+        blocks: [
+          { p: "The fix was to replace the main control board. We used a Sub-Zero Factory Authorized Parts control board, part 4204380, listed on its box as a service control board for 600 and 700 Series units." },
+          { photo: {
+            file: "new-board-box.jpg", width: 1000, height: 581,
+            alt: "Box label of a Sub-Zero Factory Authorized Parts control board, part number 4204380",
+            caption: "The new part: Sub-Zero Factory Authorized Parts, control board 4204380 for 600 and 700 Series service.",
+          } },
+          { p: "The box carries a warning to check the part against the model and serial number before installing it, because a service board is not returnable once opened. It is also a good reminder why the exact model matters on any Sub-Zero repair." },
+          { photo: {
+            file: "control-board.jpg", width: 900, height: 1200,
+            alt: "Technician holding a Sub-Zero control board with relays, transformer and display connector inside the unit",
+            caption: "The control board during the replacement.",
+          } },
+          { steps: [
+            "Confirm the model and the symptom on the display, and check the unit's setting.",
+            "Switch off the power and unplug the unit before any work on the board.",
+            "Label and disconnect the connectors, then remove the old board.",
+            "Install the new board and reconnect every connector in its original position.",
+            "Restore power and set the temperatures.",
+            "Watch the unit cycle, and confirm the compressor now stops when the section is cold enough.",
+          ] },
+        ],
+      },
+      {
+        id: "if-yours",
+        heading: "If your Sub-Zero is freezing the food",
+        blocks: [
+          { p: "Check these first, and keep food safe:" },
+          { list: [
+            "Read the setting and the actual temperature on the control panel. A setting near 38°F with a reading far below it is a fault.",
+            "Put a thermometer in the refrigerator section to confirm what the display says.",
+            "Make sure the display is in the units you expect, Fahrenheit or Celsius.",
+            "Move glass bottles and delicate food to another refrigerator.",
+          ] },
+          { p: "Do not count on the control panel to stop it. If the fault is in the board's switching, the board cannot cut power to the compressor, and turning the section off on the panel may not stop the cooling. In that situation the unit may need to be unplugged, or the breaker switched off, until it is serviced. Move the food first, because the freezer section stops too." },
+          { p: "Allow 24 hours after any change to a setting before judging the result, as Sub-Zero advises on its [temperature settings page](" + SZ_TEMP + ")." },
+        ],
+      },
+      {
+        id: "warranty",
+        heading: "Warranty and booking in Sugar Land",
+        blocks: [
+          { p: "If your appliance is still under warranty, contact Sub-Zero first: see Sub-Zero's [warranty page](" + SZ_WARRANTY + "). If it is out of warranty, we can help. The diagnostic visit is $120 and is applied toward the work if you proceed. Repairs carry a 90-day labor warranty and a 1-year parts warranty." },
+          { p: "These details make the first visit faster:" },
+          { list: [
+            "The model number from the rating label.",
+            "The setting and the reading on the display, or a photo of it.",
+            "When the problem started, and whether the compressor ever stops.",
+            "Whether food or bottles have already frozen.",
+          ] },
+          { p: "Our specialist for the area serves [Sugar Land](/sugar-land/), Richmond, Fulshear and [Katy](/katy/). See [our team](/about/#team), then [book online](/book/) or call (346) 413-8813. More real cases: [a Memorial-area ice maker overflow](/repairs/" + ICEMAKER + "/) and [a loud Sub-Zero freezer caused by an iced evaporator](" + OLD_CASE + ")." },
+        ],
+      },
+      {
+        id: "faq",
+        heading: "Frequently asked questions",
+        blocks: [
+          { h3: "Why is my Sub-Zero refrigerator freezing my food?" },
+          { p: "The most common cause is a section that keeps cooling past its setting. That can come from a sensor problem, a control fault or a stuck relay that never shuts the compressor off. A diagnosis tells which. In this case it was a relay on the main control board." },
+          { h3: "Is it safe to keep using it?" },
+          { p: "Not for long. Food is freezing, bottles can break, and the compressor never rests. Move what you can to another refrigerator and have it checked." },
+          { h3: "Is a Sub-Zero from 2002 worth repairing?" },
+          { p: "Often yes. In this case a new board restored normal control of the refrigerator section. A diagnosis shows whether your unit is in the same condition." },
+          { h3: "Will a new board fix every temperature problem?" },
+          { p: "No. Boards are one of many possible causes. Sensors, fans, defrost parts and the sealed system can all cause temperature problems, so the board is replaced only after testing points to it." },
+          { h3: "Do you serve Sugar Land and Fulshear?" },
+          { p: "Yes. A specialist who works in Sugar Land, Richmond, Fulshear and Katy covers those areas." },
+          { h3: "Do you repair appliances that are still under warranty?" },
+          { p: "Our work is on out-of-warranty Sub-Zero appliances. If yours is still covered, contact Sub-Zero first." },
+        ],
+      },
+    ],
+  },
   {
     slug: ICEMAKER,
     title: "Sub-Zero Ice Maker Overfilling and Flooding the Freezer: A Water Valve Repair in Houston 77024 (Model 695)",

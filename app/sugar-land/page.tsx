@@ -40,6 +40,7 @@ const data: CityData = {
     { q: "What Sub-Zero models are most common in Sugar Land?", a: "We see a lot of Sub-Zero PRO 48 and Classic 36 built-ins in Sugar Land's custom homes, along with undercounter wine units and integrated columns." },
     { q: "Do you serve New Territory in Sugar Land?", a: "Yes. New Territory is part of our regular Sugar Land service area. Same pricing, same same-day availability as First Colony or Telfair." },
   ],
+  cases: [{ title: "Sub-Zero refrigerator too cold and freezing food: a control board repair in Sugar Land 77498", href: "/repairs/sub-zero-632-refrigerator-overcooling-control-board-sugar-land-77498/" }],
   nearbyLinks: [
     { label: "Houston", href: "/houston/" },
     { label: "Katy", href: "/katy/" },
