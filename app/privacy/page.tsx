@@ -81,7 +81,7 @@ export default function PrivacyPage() {
       <p>
         WeRepairSubZero<br />
         Operated by Houston Home Fix<br />
-        11020 Katy Fwy Suite #117, Houston, TX 77043<br />
+        Serving the Houston, TX area<br />
         Phone: <a href="tel:3464138813">(346) 413-8813</a><br />
         Email: <a href="mailto:info@werepairsubzero.com">info@werepairsubzero.com</a>
       </p>

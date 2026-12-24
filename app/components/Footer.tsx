@@ -90,7 +90,7 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-2 text-slate-400 text-sm">
                 <MapPin size={15} className="text-[#1D4ED8] flex-shrink-0 mt-0.5" />
-                11020 Katy Fwy Suite #117,<br />Houston, TX 77043
+                Serving Houston, Katy, Sugar Land,<br />The Woodlands and nearby areas
               </li>
             </ul>
           </div>
