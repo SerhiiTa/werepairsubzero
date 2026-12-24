@@ -55,19 +55,6 @@ const schema = {
     description: "Diagnostic / service call, applied toward the work if the repair proceeds",
     itemOffered: { "@type": "Service", name: "Sub-Zero diagnostic visit" },
   },
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "11020 Katy Fwy Suite #117",
-    addressLocality: "Houston",
-    addressRegion: "TX",
-    postalCode: "77043",
-    addressCountry: "US",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 29.7828,
-    longitude: -95.5765,
-  },
   openingHours: "Mo-Sa 08:00-18:00",
   priceRange: "$$",
   areaServed: [
