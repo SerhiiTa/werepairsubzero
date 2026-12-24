@@ -158,6 +158,8 @@ sessions, no authentication), for both the `2026-07-28` revision and the older
 
 URL: `https://werepairsubzero-booking.werepairsubzero.workers.dev/mcp`
 
+[![WeRepairSubZero MCP server](https://mcprush.com/badge/werepairsubzero-mcp/card.svg)](https://mcprush.com/to/werepairsubzero-mcp?ref=badge)
+
 ### Official MCP Registry
 
 `server.json` is the registry listing (`com.werepairsubzero/booking`).

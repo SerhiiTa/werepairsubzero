@@ -65,6 +65,13 @@ export default function AiAssistantsPage() {
         <li>Machine-readable summary: <a href="/llms.txt">llms.txt</a></li>
       </ul>
 
+      <h2>Listed in MCP directories</h2>
+      <p>
+        <a href="https://mcprush.com/to/werepairsubzero-mcp?ref=badge" target="_blank" rel="noopener">
+          <img src="https://mcprush.com/badge/werepairsubzero-mcp/card.svg" alt="WeRepairSubZero MCP server on mcprush" width={360} loading="lazy" />
+        </a>
+      </p>
+
       <h2>Support</h2>
       <p>
         WeRepairSubZero<br />
