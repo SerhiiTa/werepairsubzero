@@ -25,8 +25,9 @@ export async function revoke(request,env,headers={}) {
       typeof revokedAt!=='string'||!Number.isFinite(Date.parse(revokedAt))||Date.parse(revokedAt)>Date.now())return reply(400)
     const providerEventId='werepairsubzero-'+await submissionFor(proof)
     const result=await fetch('https://app.homefixos.com/api/public/inbound/ads-consent',{
-      method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json',Authorization:'WRA-Source '+key.trim()+':'+secret.trim()},
+      method:'POST',redirect:'manual',signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json',Authorization:'WRA-Source '+key.trim()+':'+secret.trim()},
       body:JSON.stringify({providerEventId,revokedAt,adUserData:'denied',policyVersion:'homefix-ads-measurement-v1'})})
+    if(!result.ok){console.warn('withdraw_status',result.status);return reply(503)}
     const data=await result.json()
     return reply(result.ok&&data.persisted===true&&data.revoked===true?200:503)
   }catch{return reply(503)}
