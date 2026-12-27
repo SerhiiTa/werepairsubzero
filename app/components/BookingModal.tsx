@@ -1,5 +1,5 @@
 "use client";
-import {readConsent} from "../lib/privacy-consent.mjs";
+import {formId, readConsent} from "../lib/privacy-consent.mjs";
 import {captureRequestAttribution} from "../lib/request-attribution.mjs";
 import {
   createContext,
@@ -172,7 +172,7 @@ export function BookingForm({ onClose }: { onClose?: () => void }) {
     if (!providerEventIdRef.current) {
       providerEventIdRef.current = `werepairsubzero-${crypto.randomUUID()}`;
     }
-    const providerEventId = providerEventIdRef.current;
+    const providerEventId = 'werepairsubzero-'+await formId(providerEventIdRef.current.slice('werepairsubzero-'.length));
 
     inFlightRef.current = true;
     setSubmitting(true);

@@ -1,3 +1,4 @@
+import {revoke} from './withdraw.mjs';
 // Cloudflare Worker: booking intake for WeRepairSubZero.
 //
 // The site (static export on GitHub Pages) POSTs the form fields here as JSON.
@@ -177,6 +178,7 @@ export default {
       return new Response(null, { headers });
     }
 
+    if(pathname==='/api/ads-withdraw/')return revoke(request,{publicKey:WRA_PUBLIC_KEY,WRA_SOURCE_SECRET:env.WRA_SOURCE_SECRET},headers);
     if (!ALLOWED_ORIGINS.has(origin)) {
       return new Response("Forbidden", { status: 403, headers });
     }
