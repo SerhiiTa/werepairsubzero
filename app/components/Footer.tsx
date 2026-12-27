@@ -1,4 +1,5 @@
 "use client";
+import { PrivacySettingsButton } from "./PrivacyConsent";
 import { motion, useReducedMotion } from "framer-motion";
 import { AREA_GROUPS } from "../lib/areas";
 import { Phone, Mail, MapPin } from "lucide-react";
@@ -103,7 +104,7 @@ export default function Footer() {
           <p className="text-xs mt-2">
             <a href="/privacy/" className="text-slate-400 hover:text-white underline">Privacy Policy</a>
             <span className="text-slate-600 mx-2">|</span>
-            <a href="/terms/" className="text-slate-400 hover:text-white underline">Terms of Service</a>
+            <a href="/terms/" className="text-slate-400 hover:text-white underline">Terms of Service</a><span className="text-slate-600 mx-2">|</span><PrivacySettingsButton />
           </p>
           <p className="text-slate-500 text-xs mt-2">
             Independent service for out-of-warranty Sub-Zero appliances. EPA 608 certified and insured. Not affiliated with Sub-Zero Group, Inc.

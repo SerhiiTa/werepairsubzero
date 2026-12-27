@@ -1,4 +1,6 @@
 "use client";
+import {readConsent} from "../lib/privacy-consent.mjs";
+import {captureRequestAttribution} from "../lib/request-attribution.mjs";
 import {
   createContext,
   useContext,
@@ -191,7 +193,8 @@ export function BookingForm({ onClose }: { onClose?: () => void }) {
           issue: form.issue,
           date: form.date, // ISO yyyy-mm-dd; the Worker formats it for display
           time: form.time,
-          page: typeof window !== "undefined" ? window.location.href : "",
+          page: typeof window !== "undefined" ? window.location.origin+window.location.pathname : "",
+          adsMeasurement:readConsent(),attribution:captureRequestAttribution(),
         }),
       });
 
@@ -200,7 +203,7 @@ export function BookingForm({ onClose }: { onClose?: () => void }) {
       }
 
       setSuccess(true);
-      window.gtag?.("event", "form_submit", { event_category: "booking", event_label: "booking_modal" });
+      if(readConsent()?.adUserData==="granted")window.gtag?.("event", "form_submit", { event_category: "booking", event_label: "booking_modal" });
     } catch (err) {
       // A non-2xx response (invalid fields, Worker down), network failure or
       // timeout must NOT show success.

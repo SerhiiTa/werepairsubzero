@@ -9,7 +9,7 @@ export const metadata = pageMetadata(
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="November 28, 2026">
+    <LegalPage title="Privacy Policy" updated="December 27, 2026">
       <p>
         This policy explains how WeRepairSubZero, operated by Houston Home Fix
         (&quot;we&quot;, &quot;us&quot;), handles information collected through werepairsubzero.com,
@@ -22,7 +22,7 @@ export default function PrivacyPage() {
         <li>Communications with us: calls, text messages and emails.</li>
         <li>Requests sent by an AI assistant on your behalf: the same details, as the assistant provides them.</li>
         <li>Technical data: the page a request was sent from, and standard server data such as IP address and browser type. We use IP address data to limit spam and abuse.</li>
-        <li>Website analytics: we use Google Analytics, which uses cookies and similar technology to measure visits and actions on the site.</li>
+        <li>Website analytics: with your permission, we use Google Analytics, which uses cookies and similar technology to measure visits and actions on the site.</li>
       </ul>
 
       <h2>How we use it</h2>
@@ -64,6 +64,8 @@ export default function PrivacyPage() {
         method of transmission or storage is completely secure.
       </p>
 
+      <h2 id="cookies-and-external-tools">Optional analytics and advertising measurement</h2>
+      <p>Google Analytics and Google Ads measurement are off until you choose Accept. With permission we retain a Google advertising click identifier (GCLID, GBRAID or WBRAID) in the current browser tab and may send it with your service request to our CRM. We may share that identifier and qualified leads, confirmed bookings or completed paid repair values with Google Ads for measurement. No names, telephone numbers or street addresses are sent to Google Ads for this purpose. Advertising personalization is disabled. Choose Essential only to decline without affecting service. We remember your choice for up to 180 days, honor Global Privacy Control and provide Privacy settings in the footer for future activity. Contact us to withdraw permission for previously submitted requests. See <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>.</p>
       <h2>Your choices</h2>
       <ul>
         <li>Ask us to access, correct or delete your information by phone or email. We may need to keep some records where the law requires it.</li>

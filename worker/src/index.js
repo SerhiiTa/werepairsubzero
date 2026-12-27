@@ -14,6 +14,8 @@
 // encrypted secret store (env.*) — never in git, never in the browser bundle,
 // never logged. KV binding: env.BOOKINGS_KV (see wrangler.toml).
 
+import {validateConsent} from "../../app/lib/privacy-consent.mjs";
+import {cleanClickId,CLICK_IDS} from "../../app/lib/request-attribution.mjs";
 import { handleAgent, handleAgentMcp } from "./agent.js";
 
 const ALLOWED_ORIGINS = new Set([
@@ -197,7 +199,11 @@ export default {
     const issue = clean(body.issue, 1000);
     const date = clean(body.date, 30); // ISO yyyy-mm-dd, as produced by <input type="date">
     const time = clean(body.time, 60);
-    const page = clean(body.page, 500);
+    let page='';
+    try{const url=new URL(body.page);if(ALLOWED_ORIGINS.has(url.origin))page=url.origin+url.pathname;}catch{}
+    const consent=request.headers.get('sec-gpc')==='1'?null:validateConsent(body.adsMeasurement);
+    const utm=body?.attribution?.utm;
+    const clicks=consent?.adUserData==='granted'&&utm&&typeof utm==='object'?CLICK_IDS.filter(k=>cleanClickId(utm[k])):[];
 
     // The frontend generates one ID per submission attempt (not per retry),
     // so a retried request carries the SAME id here. If it's ever missing,
@@ -245,6 +251,7 @@ export default {
       attribution: {
         websiteDomain: "werepairsubzero.com",
         landingPageUrl: page || "https://werepairsubzero.com",
+        ...(clicks.length===1?{metadata:{googleAdsClickIds:{[clicks[0]]:cleanClickId(utm[clicks[0]])},googleAdsMeasurementConsent:{...consent,providerEventId}}}:{}),
       },
     };
 

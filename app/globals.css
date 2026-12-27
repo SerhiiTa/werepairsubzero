@@ -27,3 +27,9 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+.privacy-choice{position:fixed;z-index:60;bottom:16px;left:16px;width:min(440px,calc(100vw - 32px));padding:14px 16px;background:#fff;border:1px solid #d6dce5;border-radius:12px;box-shadow:0 6px 28px #071d3726;color:#0F172A;font-size:13px;line-height:1.45}
+.privacy-choice strong{font-size:16px}.privacy-choice p{margin:4px 0 10px}.privacy-choice a{color:#1D4ED8;text-decoration:underline}
+.privacy-choice-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.privacy-choice-actions button{font:inherit;font-weight:700;min-height:40px;border-radius:7px;border:1px solid #1D4ED8;color:#1D4ED8;background:white;cursor:pointer}.privacy-choice-actions button:last-child{background:#1D4ED8;color:white}.privacy-choice-actions button:disabled{opacity:.5;cursor:not-allowed}
+.privacy-settings-link{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+@media(max-width:650px){.privacy-choice{bottom:calc(84px + env(safe-area-inset-bottom));left:10px;width:calc(100vw - 20px);padding:10px 12px;font-size:12px}.privacy-choice strong{font-size:14px}.privacy-choice-actions button{min-height:36px}}

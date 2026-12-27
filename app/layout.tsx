@@ -2,7 +2,7 @@ declare global { interface Window { gtag?: (...args: unknown[]) => void } }
 
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import Script from "next/script";
+import { PrivacyConsent } from "./components/PrivacyConsent";
 import "./globals.css";
 import { BookingModalProvider } from "./components/BookingModal";
 import ChatWidget from "./components/ChatWidget";
@@ -80,21 +80,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
       </head>
-      <Script
-        src="https://www.googletagmanager.com/gtag/js?id=G-YSLTHX24RJ"
-        strategy="afterInteractive"
-      />
-      <Script id="google-analytics" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-YSLTHX24RJ');
-        `}
-      </Script>
       <body className="font-sans antialiased text-[#1E293B]">
         <BookingModalProvider>{children}</BookingModalProvider>
         <ChatWidget />
+        <PrivacyConsent analyticsId="G-YSLTHX24RJ" />
       </body>
     </html>
   );
