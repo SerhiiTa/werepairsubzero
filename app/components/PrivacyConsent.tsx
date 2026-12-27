@@ -17,6 +17,8 @@ function syncAnalytics(id:string|undefined,allowed:boolean){
  }
  if(!w.gtag){
    w.dataLayer=w.dataLayer||[];
+   // Google tag expects an arguments object in the dataLayer.
+   // eslint-disable-next-line prefer-rest-params
    w.gtag=function(){w.dataLayer!.push(arguments);};
    w.gtag('consent','default',denied);
    w.gtag('consent','update',granted);
