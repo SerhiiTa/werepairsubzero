@@ -23,6 +23,7 @@ export default function PrivacyPage() {
         <li>Requests sent by an AI assistant on your behalf: the same details, as the assistant provides them.</li>
         <li>Technical data: the page a request was sent from, and standard server data such as IP address and browser type. We use IP address data to limit spam and abuse.</li>
         <li>Website analytics: with your permission, we use Google Analytics, which uses cookies and similar technology to measure visits and actions on the site.</li>
+        <li>We count privacy banner displays, choices and changes in Privacy Settings, including before a choice and when you select Essential only. These daily totals are separate from optional Google Analytics. The counter uses no cookies or visitor identifiers and records only the site, date and event totals, not your IP address or page URL. Hosting providers may process network data for security. We skip these counts when Global Privacy Control is detected.</li>
       </ul>
 
       <h2>How we use it</h2>
