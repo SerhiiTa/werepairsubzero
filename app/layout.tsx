@@ -2,6 +2,7 @@ declare global { interface Window { gtag?: (...args: unknown[]) => void } }
 
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import Performance from './lib/Performance';
 import { PrivacyConsent } from "./components/PrivacyConsent";
 import "./globals.css";
 import { BookingModalProvider } from "./components/BookingModal";
@@ -83,7 +84,7 @@ export default function RootLayout({
       <body className="font-sans antialiased text-[#1E293B]">
         <BookingModalProvider>{children}</BookingModalProvider>
         <ChatWidget />
-        <PrivacyConsent analyticsId="G-YSLTHX24RJ" />
+        <Performance/><PrivacyConsent analyticsId="G-YSLTHX24RJ" />
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
 "use client";
+import {submission} from '../lib/performance-client.mjs';
 import {formId, readConsent} from "../lib/privacy-consent.mjs";
 import {captureRequestAttribution} from "../lib/request-attribution.mjs";
 import {
@@ -185,6 +186,7 @@ export function BookingForm({ onClose }: { onClose?: () => void }) {
         signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          performance: submission('f4'),
           providerEventId,
           name: form.name,
           phone: form.phone,
@@ -253,7 +255,7 @@ export function BookingForm({ onClose }: { onClose?: () => void }) {
         </button>
       </div>
     ) : (
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
+      <form data-performance="f4" onSubmit={handleSubmit} noValidate className="space-y-4">
         {/* Name + Phone */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>

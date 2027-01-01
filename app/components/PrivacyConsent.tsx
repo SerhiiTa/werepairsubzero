@@ -50,11 +50,11 @@ export function PrivacyConsent({analyticsId}:{analyticsId?:string}){
  },[analyticsId,path]);
  function choose(choice:'granted'|'denied'){
    meter.show(settings?'settings':'initial');if(readConsent()?.adUserData===choice)meter.hide();else meter.choose(choice);
-   const record=saveConsent(choice);syncAnalytics(analyticsId,record?.adUserData==='granted');captureRequestAttribution();setVisible(false);
+   const record=saveConsent(choice,window,Date.now(),true);syncAnalytics(analyticsId,record?.adUserData==='granted');captureRequestAttribution();setVisible(false);
  }
  if(!visible)return null;
  return <section className="privacy-choice" aria-label="Privacy choices">
-   <div><strong>Your privacy matters</strong><p>Allow optional analytics and Google Ads measurement, including advertising click IDs, confirmed bookings and paid repair values. No names, phone numbers or addresses are sent for this purpose. You can book service either way. We count privacy-banner displays and button choices in aggregate without visitor IDs or tracking cookies. <a href="/privacy/#cookies-and-external-tools">Privacy policy</a>.</p></div>
+   <div><strong>Your privacy matters</strong><p>Accept also enables our own aggregate website analytics. Allow optional analytics and Google Ads measurement, including advertising click IDs, confirmed bookings and paid repair values. No names, phone numbers or addresses are sent for this purpose. You can book service either way. We count privacy-banner displays and button choices in aggregate without visitor IDs or tracking cookies. <a href="/privacy/#cookies-and-external-tools">Privacy policy</a>.</p></div>
    {gpc?<p>Your browser’s Global Privacy Control is enabled. Optional measurement is off.</p>:null}
    <div className="privacy-choice-actions"><button type="button" onClick={()=>choose('denied')}>Essential only</button><button type="button" disabled={gpc} onClick={()=>choose('granted')}>Accept</button></div>
  </section>;

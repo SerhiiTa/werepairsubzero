@@ -11,10 +11,10 @@ export function readConsent(target=typeof window==='undefined'?null:window,now=D
  if(!target||target.navigator?.globalPrivacyControl===true)return null;
  try{return validateConsent(JSON.parse(target.localStorage.getItem(CONSENT_KEY)||'null'),now);}catch{return null;}
 }
-export function saveConsent(choice,target=typeof window==='undefined'?null:window,now=Date.now()){
+export function saveConsent(choice,target=typeof window==='undefined'?null:window,now=Date.now(),performanceNotice=false){
  if(!target||!['granted','denied'].includes(choice))return null;
  const consent={adUserData:target.navigator?.globalPrivacyControl===true?'denied':choice,policyVersion:CONSENT_VERSION,recordedAt:new Date(now).toISOString()};
- try{target.localStorage.setItem(CONSENT_KEY,JSON.stringify(consent));}catch{return null;}
+ try{target.localStorage.setItem(CONSENT_KEY,JSON.stringify(performanceNotice && consent.adUserData==='granted'?{...consent,performanceVersion:'website-performance-v1'}:consent));}catch{return null;}
  if(consent.adUserData==='denied' && typeof window!=='undefined' && target===window)void withdraw(true);
  return consent;
 }

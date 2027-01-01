@@ -456,7 +456,7 @@ export default function ChatWidget() {
         </div>
       )}
 
-      <button onClick={isOpen ? () => setPhase('closed') : openChat} style={{ width: 56, height: 56, borderRadius: '50%', background: C.button, border: 'none', cursor: 'pointer', position: 'relative', boxShadow: '0 4px 16px rgba(0,0,0,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }} aria-label={isOpen ? 'Close chat' : 'Open chat'}>
+      <button data-open-chat={isOpen ? undefined : 'true'} onClick={isOpen ? () => setPhase('closed') : openChat} style={{ width: 56, height: 56, borderRadius: '50%', background: C.button, border: 'none', cursor: 'pointer', position: 'relative', boxShadow: '0 4px 16px rgba(0,0,0,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }} aria-label={isOpen ? 'Close chat' : 'Open chat'}>
         {isOpen ? (
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
         ) : (

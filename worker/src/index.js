@@ -1,3 +1,4 @@
+import {ingest,accepted} from './performance-relay.mjs';
 import {revoke} from './withdraw.mjs';
 // Cloudflare Worker: booking intake for WeRepairSubZero.
 //
@@ -143,6 +144,7 @@ async function processBooking(lead, env) {
   const telegramSent = await sendToTelegram(text, env);
   if (!telegramSent) console.error(`Telegram notification failed for ${providerEventId}`);
 
+  let retained = false;
   if (!crmSaved && !telegramSent && !lead.isTest) {
     // Nobody has this lead yet — keep it in KV (no TTL) for manual recovery.
     try {
@@ -150,11 +152,13 @@ async function processBooking(lead, env) {
         failedLeadKey(providerEventId),
         JSON.stringify({ ...lead, failedAt: new Date().toISOString() })
       );
+      retained = true;
       console.error(`LEAD NOT DELIVERED — stored in KV as ${failedLeadKey(providerEventId)}`);
     } catch (err) {
       console.error(`LEAD LOST — CRM, Telegram and KV all failed for ${providerEventId}: ${err?.name || "Error"}`);
     }
   }
+  return !lead.isTest && (crmSaved || telegramSent || retained);
 }
 
 export default {
@@ -178,6 +182,10 @@ export default {
       return new Response(null, { headers });
     }
 
+    if(pathname==='/api/website-performance/') {
+      const result=await ingest(request,env);
+      return new Response(null,{status:result.status,headers});
+    }
     if(pathname==='/api/ads-withdraw/')return revoke(request,{publicKey:WRA_PUBLIC_KEY,WRA_SOURCE_SECRET:env.WRA_SOURCE_SECRET},headers);
     if (!ALLOWED_ORIGINS.has(origin)) {
       return new Response("Forbidden", { status: 403, headers });
@@ -257,11 +265,17 @@ export default {
       },
     };
 
+    const marker = body.performance ?? null;
     ctx.waitUntil(
       processBooking(
         { providerEventId, name, phone, address, zip, issue, date, time, page, wraPayload },
         env
-      )
+      ).then(async saved => {
+        if (!saved || consent?.adUserData !== 'granted') return;
+        let delivery;
+        accepted(request, env, task => { delivery = task(); }, consent, providerEventId, marker);
+        await delivery;
+      })
     );
 
     return json({ ok: true }, headers);
