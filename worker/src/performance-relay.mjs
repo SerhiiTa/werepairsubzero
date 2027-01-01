@@ -20,7 +20,8 @@ export async function ingest(req,env) {
   const reply=status=>new Response(null,{status,headers:{'Cache-Control':'no-store'}});
   if(env.PERFORMANCE_ENABLED==='false' && req.method==='POST' &&
      req.headers.get('origin')==='https://'+site && req.headers.get('sec-gpc')!=='1' &&
-     req.headers.get('x-performance-check')==='1' && !req.body){
+     req.headers.get('x-performance-check')==='1'){
+    try{if(req.body && (await readSmall(req))!=='')return reply(400);}catch{return reply(400);}
     try{return reply(await deliver(env,'check','/',crypto.randomUUID()));}catch{return reply(503);}
   }
   if(!allowed(req,env))return reply(403);
