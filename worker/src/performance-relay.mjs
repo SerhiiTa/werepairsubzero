@@ -11,9 +11,10 @@ async function deliver(env,event,path,id) {
   const mac=await crypto.subtle.sign('HMAC',await keyFor(env.PERFORMANCE_KEY),new TextEncoder().encode(data));
   const signature=Array.from(new Uint8Array(mac),v=>v.toString(16).padStart(2,'0')).join('');
   const res=await fetch('https://app.homefixos.com/api/public/website-performance',{
-    method:'POST',redirect:'error',body:data,headers:{'x-performance-signature':signature,...(event==='check'?{'x-performance-check':'1'}:{})},
+    method:'POST',redirect:'manual',body:data,headers:{'x-performance-signature':signature,...(event==='check'?{'x-performance-check':'1'}:{})},
     signal:AbortSignal.timeout(1500),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'
   });
+  if(res.status>=300 && res.status<400)return 503;
   return res.status===204?204:res.status===429?429:503;
 }
 export async function ingest(req,env) {
